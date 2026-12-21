@@ -228,11 +228,40 @@ body.tmr main{padding-bottom:calc(var(--nav) + 110px)}
 .lg{margin-top:20px}
 .lg h3{font-size:21px;display:flex;align-items:baseline;gap:8px}
 .lg h3 small{font:500 14px Barlow,sans-serif;color:var(--mute)}
-.lx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 14px;margin-top:8px}
+.lx{display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px 14px;margin-top:8px}
+.lxm{flex:1;display:flex;flex-direction:column;gap:2px}
 .lx b{font-weight:600}
-.lx small{grid-column:1;color:var(--mute);font-size:14px;line-height:1.35}
+.lx small{color:var(--mute);font-size:14px;line-height:1.35}
 .lx .inp{color:var(--ok);font-weight:600}
-.lx .mini{grid-column:2;grid-row:1/3}
+.lx .mini{flex:none}
+.gd{color:var(--mute);font-size:14px;margin-top:2px}
+.vid{display:flex;gap:16px}
+.vid a{font-size:14px;font-weight:600;color:var(--acc);text-decoration:none;padding:7px 0}
+a.mini{display:inline-flex;align-items:center;text-decoration:none}
+.tt{font:600 11px/1 Barlow,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--accs);color:var(--acc);vertical-align:2px;margin-left:4px;white-space:nowrap}
+.chip.hot b{color:var(--acc)}
+.chip.hot.on b{color:inherit}
+.hds{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px}
+.hds>span{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;color:var(--mute)}
+.hds .hn{margin-right:3px}
+.hds b{width:8px;height:8px;border-radius:2px;background:var(--line2)}
+.hds b.on{background:var(--acc)}
+.opt .hds{grid-column:1}
+.pinfo{margin-top:16px}
+.pinfo h3{font-size:21px}
+.pinfo p{margin-top:6px;line-height:1.45}
+.pinfo .sm{font-size:14px;margin-top:10px}
+.pinfo h4{font:700 16px var(--cond);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.heads3{margin:10px 0 0;display:grid;gap:10px}
+.heads3 dt{font:700 18px var(--cond)}
+.heads3 dd{margin:2px 0 0;line-height:1.45}
+.pinfo .rule{background:var(--accs);border-radius:12px;padding:10px 12px;margin-top:12px}
+.mrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.mrow>span:first-child{flex:1}
+.mrow b{display:block;font-weight:600}
+.mrow small{color:var(--mute);font-size:13px}
+.mrow .hds{flex-direction:column;gap:3px;margin:0;flex:none}
+.mrow .hds .hn{width:44px}
 
 /* plan editor */
 .pr{background:var(--surf);border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden}
@@ -352,143 +381,188 @@ const DEF={weekStart:6,blockStart:'',blockWeeks:6,earlyWeeks:2,rirEarly:'2–3',
 const LIB=[
 ['Klatka',[
  ['chest-mid','Środek klatki',[
-  ['Wyciskanie płaskie sztangą','sztanga',1,'Łopatki ściągnięte, sztanga do dolnej części mostka'],
-  ['Wyciskanie płaskie hantlami','hantle',1,'Większy zakres ruchu niż sztangą; łokcie ok. 45° od tułowia'],
-  ['Wyciskanie na maszynie siedząc','maszyna',1,'Stabilny tor ruchu — łatwo bezpiecznie dojść blisko upadku'],
-  ['Pec deck','maszyna',0,'Łokcie lekko ugięte, pełne rozciągnięcie z tyłu'],
-  ['Rozpiętki na linkach','wyciąg',0,'Napięcie przez cały ruch, dłonie spotykają się przed klatką'],
-  ['Pompki','masa ciała',1,'Na rozgrzewkę albo na dobicie po wyciskaniu']]],
+  ['Wyciskanie płaskie sztangą','sztanga',1,'Łopatki ściągnięte, sztanga do dolnej części mostka','barbell bench press'],
+  ['Wyciskanie płaskie hantlami','hantle',1,'Większy zakres ruchu niż sztangą; łokcie ok. 45° od tułowia','dumbbell bench press'],
+  ['Wyciskanie na maszynie siedząc','maszyna',1,'Stabilny tor ruchu — łatwo bezpiecznie dojść blisko upadku','machine chest press'],
+  ['Pec deck','maszyna',0,'Łokcie lekko ugięte, pełne rozciągnięcie z tyłu','pec deck fly',1],
+  ['Rozpiętki na linkach siedząc','wyciąg',0,'Ławka tyłem do wyciągu, plecy oparte — stabilnie i mocne rozciągnięcie','seated cable fly',1],
+  ['Rozpiętki na linkach','wyciąg',0,'Napięcie przez cały ruch, dłonie spotykają się przed klatką','cable chest fly'],
+  ['Pompki z deficytem','masa ciała',1,'Dłonie na talerzach albo uchwytach — klatka schodzi niżej niż dłonie','deficit push up',1],
+  ['Pompki','masa ciała',1,'Na rozgrzewkę albo na dobicie po wyciskaniu','push up']]],
  ['chest-up','Górna klatka',[
-  ['Wyciskanie skośne na Smithie','maszyna Smitha',1,'Ławka ok. 30°, sztanga do górnej części klatki'],
-  ['Wyciskanie skośne hantlami','hantle',1,'Ławka 30–45°, hantle opuszczaj nisko przy klatce'],
-  ['Wyciskanie skośne sztangą','sztanga',1,'Ławka ok. 30°, łokcie lekko pod sztangą'],
-  ['Wyciskanie skośne na maszynie','maszyna',1,'Stabilnie — dobre do serii blisko upadku'],
-  ['Rozpiętki na linkach z dołu do góry','wyciąg',0,'Ruch od bioder do wysokości brody']]],
+  ['Wyciskanie skośne na Smithie','maszyna Smitha',1,'Ławka ok. 30°, sztanga do górnej części klatki','incline smith machine press',1],
+  ['Wyciskanie skośne hantlami','hantle',1,'Ławka 30–45°, hantle opuszczaj nisko przy klatce','incline dumbbell press'],
+  ['Wyciskanie skośne sztangą','sztanga',1,'Ławka ok. 30°, łokcie lekko pod sztangą','incline barbell bench press'],
+  ['Wyciskanie skośne na maszynie','maszyna',1,'Stabilnie — dobre do serii blisko upadku','incline machine press'],
+  ['Rozpiętki na linkach z dołu do góry','wyciąg',0,'Ruch od bioder do wysokości brody','low to high cable fly',1]],'Skos ławki ok. 30° albo ruch z dołu do góry'],
  ['chest-low','Dolna klatka',[
-  ['Dipy z pochyleniem tułowia','poręcze',1,'Tułów pochylony w przód, łokcie lekko na boki'],
-  ['Rozpiętki na linkach z góry do dołu','wyciąg',0,'Ruch od wysokości barków w dół, do bioder'],
-  ['Wyciskanie na ławce ze skosem ujemnym','sztanga',1,'Lekki skos w dół, sztanga do dolnej części klatki']]]]],
+  ['Dipy z pochyleniem tułowia','poręcze',1,'Tułów pochylony w przód, łokcie lekko na boki','chest dips'],
+  ['Rozpiętki na linkach z góry do dołu','wyciąg',0,'Ruch od wysokości barków w dół, do bioder','high to low cable fly'],
+  ['Wyciskanie na ławce ze skosem ujemnym','sztanga',1,'Lekki skos w dół, sztanga do dolnej części klatki','decline bench press']],'Ruch z góry w dół']]],
 ['Plecy',[
  ['back-lat','Najszerszy grzbietu',[
-  ['Lat pulldown szerokim chwytem','wyciąg',1,'Ciągnij łokciami w dół, drążek do górnej części klatki'],
-  ['Pulldown wąskim chwytem','wyciąg',1,'Chwyt neutralny, łokcie blisko tułowia — dolna część najszerszego'],
-  ['Podciąganie nachwytem','drążek',1,'Pełny zwis na dole, klatka do drążka'],
-  ['Wiosłowanie jednorącz hantlem','hantle',1,'Prowadź łokieć w stronę biodra'],
-  ['Wiosłowanie na wyciągu dolnym wąskim chwytem','wyciąg',1,'Łokcie blisko tułowia, ciągnij do brzucha'],
-  ['Ściąganie drążka prostymi rękami','wyciąg',0,'Izolacja najszerszego, biceps prawie nie pracuje']]],
+  ['Lat pulldown szerokim chwytem','wyciąg',1,'Ciągnij łokciami w dół, drążek do górnej części klatki','wide grip lat pulldown'],
+  ['Pulldown wąskim chwytem','wyciąg',1,'Chwyt neutralny, łokcie blisko tułowia — dolna część najszerszego','close grip lat pulldown'],
+  ['Pulldown jednorącz w klęku','wyciąg',1,'Bokiem do wyciągu, łokieć ciągnij w dół do biodra; mocne rozciągnięcie na górze','half kneeling single arm lat pulldown',1],
+  ['Podciąganie nachwytem','drążek',1,'Pełny zwis na dole, klatka do drążka','pull up'],
+  ['Wiosłowanie jednorącz hantlem','hantle',1,'Prowadź łokieć w stronę biodra','single arm dumbbell row'],
+  ['Wiosłowanie jednorącz na wyciągu','wyciąg',1,'Lekko pochylony, łokieć blisko tułowia, ciągnij do biodra','single arm cable lat row',1],
+  ['Wiosłowanie na wyciągu dolnym wąskim chwytem','wyciąg',1,'Łokcie blisko tułowia, ciągnij do brzucha','close grip seated cable row'],
+  ['Ściąganie drążka prostymi rękami','wyciąg',0,'Izolacja najszerszego, biceps prawie nie pracuje','straight arm lat pulldown',1]],'Łokcie blisko tułowia, ciągniesz w dół albo do biodra'],
  ['back-mid','Środek pleców',[
-  ['Wiosłowanie szerokim chwytem na T-barze','T-bar',1,'Łokcie szeroko, ściągaj łopatki'],
-  ['Wiosłowanie sztangą w opadzie','sztanga',1,'Tułów ok. 45°, plecy proste'],
-  ['Wiosłowanie na maszynie z podparciem klatki','maszyna',1,'Podparcie odciąża dolny odcinek pleców'],
-  ['Wiosłowanie szerokim chwytem na wyciągu siedząc','wyciąg',1,'Szeroki drążek, ciągnij do dolnej części klatki'],
-  ['Wiosłowanie hantlami w podporze na ławce skośnej','hantle',1,'Klatką na ławce — bez bujania tułowiem']]],
+  ['Wiosłowanie szerokim chwytem na T-barze','T-bar',1,'Łokcie szeroko, ściągaj łopatki','wide grip t bar row'],
+  ['Wiosłowanie sztangą w opadzie','sztanga',1,'Tułów ok. 45°, plecy proste','barbell row'],
+  ['Wiosłowanie Pendlay','sztanga',1,'Tułów poziomo, każde powtórzenie od ziemi','pendlay row',1],
+  ['Meadows row','sztanga w rogu (landmine)',1,'Jednorącz, chwyt za koniec sztangi, łokieć wysoko i szeroko','meadows row',1],
+  ['Wiosłowanie na maszynie z podparciem klatki','maszyna',1,'Podparcie odciąża dolny odcinek pleców','chest supported machine row'],
+  ['Wiosłowanie szerokim chwytem na wyciągu siedząc','wyciąg',1,'Szeroki drążek, ciągnij do dolnej części klatki','wide grip seated cable row'],
+  ['Wiosłowanie hantlami w podporze na ławce skośnej','hantle',1,'Klatką na ławce — bez bujania tułowiem','incline chest supported dumbbell row']],'Łokcie szeroko, ściąganie łopatek'],
  ['back-trap','Kaptury (górny czworoboczny)',[
-  ['Szrugsy z hantlami','hantle',0,'Barki w górę do uszu, krótka pauza na górze'],
-  ['Szrugsy na wyciągu','wyciąg',0,'Stałe napięcie, ruch tylko w barkach'],
-  ['Szrugsy ze sztangą','sztanga',0,'Można ciężko — pasy pomogą utrzymać chwyt'],
-  ['Kelso shrugs','hantle',0,'Klatką na ławce skośnej, ściągaj łopatki — środkowa część czworobocznego']]],
+  ['Szrugsy z hantlami','hantle',0,'Barki w górę do uszu, krótka pauza na górze','dumbbell shrug'],
+  ['Szrugsy na wyciągu','wyciąg',0,'Stałe napięcie, ruch tylko w barkach','cable shrug'],
+  ['Szrugsy ze sztangą','sztanga',0,'Można ciężko — pasy pomogą utrzymać chwyt','barbell shrug'],
+  ['Kelso shrugs','hantle',0,'Klatką na ławce skośnej, ściągaj łopatki — środkowa część czworobocznego','kelso shrug',1]]],
  ['back-low','Dolne plecy',[
-  ['Ławka rzymska (hiperekstensja)','ławka',1,'Plecy proste, ruch z bioder'],
-  ['Martwy ciąg rumuński','sztanga',1,'Biodra w tył, sztanga blisko nóg'],
-  ['Good morning','sztanga',1,'Lekki ciężar, plecy proste, biodra w tył']]]]],
+  ['Ławka rzymska (hiperekstensja)','ławka',1,'Plecy proste, ruch z bioder','back extension'],
+  ['Martwy ciąg rumuński','sztanga',1,'Biodra w tył, sztanga blisko nóg','romanian deadlift'],
+  ['Good morning','sztanga',1,'Lekki ciężar, plecy proste, biodra w tył','good morning exercise']]]]],
 ['Barki',[
  ['delt-front','Przedni akton',[
-  ['OHP (wyciskanie żołnierskie)','sztanga',1,'Stojąc, pośladki i brzuch napięte'],
-  ['Wyciskanie hantli nad głowę siedząc','hantle',1,'Oparcie prawie pionowo'],
-  ['Wyciskanie na maszynie barkowej','maszyna',1,'Stabilnie — dobre do serii blisko upadku'],
-  ['Unoszenie hantli przodem','hantle',0,'Zwykle zbędne, jeśli robisz wyciskania']]],
+  ['OHP (wyciskanie żołnierskie)','sztanga',1,'Stojąc, pośladki i brzuch napięte','overhead press'],
+  ['Wyciskanie hantli nad głowę siedząc','hantle',1,'Oparcie prawie pionowo','seated dumbbell shoulder press'],
+  ['Wyciskanie na maszynie barkowej','maszyna',1,'Stabilnie — dobre do serii blisko upadku','machine shoulder press'],
+  ['Unoszenie hantli przodem','hantle',0,'Zwykle zbędne, jeśli robisz wyciskania','dumbbell front raise']],'Wyciskania nad głowę; pracuje też przy klatce'],
  ['delt-side','Boczny akton',[
-  ['Wznosy bokiem na lince','wyciąg',0,'Linka za plecami — napięcie także na dole ruchu'],
-  ['Wznosy bokiem z hantlami','hantle',0,'Prowadź łokciem, lekko pochyl tułów'],
-  ['Wznosy bokiem na maszynie','maszyna',0,'Łatwo zrobić czysto i blisko upadku'],
-  ['Wznosy bokiem w leżeniu na ławce skośnej','hantle',0,'Bokiem na ławce 30° — mocne rozciągnięcie'],
-  ['Wiosłowanie wzdłuż tułowia szerokim chwytem','wyciąg',1,'Łokcie wysoko i na boki, do wysokości barków']]],
+  ['Wznosy bokiem na lince','wyciąg',0,'Linka za plecami — napięcie także na dole ruchu','behind the back cable lateral raise',1],
+  ['Wznosy bokiem z hantlami','hantle',0,'Prowadź łokciem, lekko pochyl tułów','dumbbell lateral raise'],
+  ['Wznosy bokiem z odchyleniem (egipskie)','wyciąg',0,'Trzymaj się słupka i odchyl tułów od wyciągu — większy zakres na dole','egyptian lateral raise',1],
+  ['Y-raise na wyciągu','wyciąg',0,'Linki skrzyżowane, ręce w górę i na boki w literę Y','cable y raise',1],
+  ['Wznosy bokiem na maszynie','maszyna',0,'Łatwo zrobić czysto i blisko upadku','machine lateral raise'],
+  ['Wznosy bokiem w leżeniu na ławce skośnej','hantle',0,'Bokiem na ławce 30° — mocne rozciągnięcie','lying incline lateral raise',1],
+  ['Wiosłowanie wzdłuż tułowia szerokim chwytem','wyciąg',1,'Łokcie wysoko i na boki, do wysokości barków','wide grip cable upright row']],'Ręka w bok — od tego są szerokie barki'],
  ['delt-rear','Tylny akton',[
-  ['Odwrotne rozpiętki na linkach','wyciąg',0,'Linki skrzyżowane, ciągnij szeroko na boki'],
-  ['Reverse pec deck','maszyna',0,'Rączki na wysokości barków, bez ściągania łopatek'],
-  ['Odwrotne rozpiętki z hantlami w opadzie','hantle',0,'Tułów prawie poziomo, lekkie hantle'],
-  ['Face pull','wyciąg',0,'Linka do czoła, na końcu rotuj ramiona na zewnątrz']]]]],
+  ['Odwrotne rozpiętki na linkach','wyciąg',0,'Linki skrzyżowane, ciągnij szeroko na boki','cable rear delt fly',1],
+  ['Reverse pec deck','maszyna',0,'Rączki na wysokości barków, bez ściągania łopatek','reverse pec deck'],
+  ['Odwrotne rozpiętki z hantlami w opadzie','hantle',0,'Tułów prawie poziomo, lekkie hantle','bent over dumbbell reverse fly'],
+  ['Face pull','wyciąg',0,'Linka do czoła, na końcu rotuj ramiona na zewnątrz','face pull']],'Ręka w tył, szeroko']]],
 ['Biceps',[
  ['bi-long','Głowa długa',[
-  ['Bayesian curl','wyciąg',0,'Tyłem do wyciągu, ramię za tułowiem — rozciągnięcie'],
-  ['Uginanie hantli na ławce skośnej','hantle',0,'Ramiona zwisają za tułowiem'],
-  ['Uginanie sztangi wąskim chwytem','sztanga',0,'Chwyt węższy niż barki']]],
+  ['Bayesian curl','wyciąg',0,'Tyłem do wyciągu, ramię za tułowiem — rozciągnięcie','bayesian curl',1],
+  ['Uginanie hantli na ławce skośnej','hantle',0,'Ramiona zwisają za tułowiem','incline dumbbell curl',1],
+  ['Uginanie sztangi wąskim chwytem','sztanga',0,'Chwyt węższy niż barki','close grip barbell curl']],'Ramię za tułowiem'],
  ['bi-short','Głowa krótka',[
-  ['Uginanie na modlitewniku','modlitewnik',0,'Ramię przed tułowiem — akcent na głowę krótką'],
-  ['Uginanie na modlitewniku jednorącz','hantle',0,'Pełny wyprost na dole'],
-  ['Spider curl','hantle',0,'Klatką na ławce skośnej, ramiona pionowo w dół'],
-  ['Uginanie sztangi szerokim chwytem','sztanga',0,'Chwyt szerszy niż barki']]],
+  ['Uginanie na modlitewniku','modlitewnik',0,'Ramię przed tułowiem — akcent na głowę krótką','preacher curl'],
+  ['Uginanie na modlitewniku jednorącz','hantle',0,'Pełny wyprost na dole','single arm dumbbell preacher curl'],
+  ['Spider curl','hantle',0,'Klatką na ławce skośnej, ramiona pionowo w dół','spider curl',1],
+  ['Uginanie na wyciągu górnym (double biceps)','wyciąg',0,'Ramiona w bok na wysokości barków, uginaj do głowy','high cable curl',1],
+  ['Uginanie sztangi szerokim chwytem','sztanga',0,'Chwyt szerszy niż barki','wide grip barbell curl']],'Ramię przed tułowiem albo w bok'],
  ['bi-brach','Ramienny i ramienno-promieniowy',[
-  ['Uginanie młotkowe','hantle',0,'Chwyt neutralny, łokcie przy tułowiu'],
-  ['Uginanie młotkowe na lince','wyciąg',0,'Stałe napięcie przez cały ruch'],
-  ['Uginanie nachwytem (odwrotne)','sztanga łamana',0,'Chwyt od góry — mocno pracuje też przedramię']]]]],
+  ['Uginanie młotkowe','hantle',0,'Chwyt neutralny, łokcie przy tułowiu','hammer curl'],
+  ['Uginanie młotkowe w poprzek ciała','hantle',0,'Hantel prowadź do przeciwnego barku','cross body hammer curl',1],
+  ['Uginanie młotkowe na lince','wyciąg',0,'Stałe napięcie przez cały ruch','rope hammer curl'],
+  ['Uginanie nachwytem (odwrotne)','sztanga łamana',0,'Chwyt od góry — mocno pracuje też przedramię','reverse curl']],'Chwyt neutralny albo nachwyt — ręka „grubsza” z boku']]],
 ['Triceps',[
  ['tri-long','Głowa długa',[
-  ['Prostowanie nad głową na lince','wyciąg',0,'Ramiona przy głowie, pełne rozciągnięcie'],
-  ['Prostowanie nad głową z hantlem','hantle',0,'Oburącz, łokcie skierowane w przód'],
-  ['Wyciskanie francuskie sztangą łamaną','sztanga łamana',0,'Sztanga za głowę — więcej rozciągnięcia']]],
+  ['Prostowanie nad głową na lince','wyciąg',0,'Tyłem do wyciągu, łokcie przy głowie, pełne rozciągnięcie','overhead cable tricep extension',0,[3,2,2]],
+  ['Prostowanie jednorącz nad głową z hantlem','hantle',0,'Siedząc z oparciem, łokieć w górę przy głowie, hantel głęboko za głowę','single arm overhead dumbbell tricep extension',1,[3,2,2]],
+  ['Prostowanie jednorącz nad głową na wyciągu','wyciąg',0,'Linka z dołu, tyłem do wyciągu, łokieć przy głowie','single arm overhead cable tricep extension',1,[3,2,2]],
+  ['Katana extension','wyciąg',0,'Jednorącz, tyłem do wyciągu, linka nisko; łokieć skośnie nad głową, prostuj w górę i na zewnątrz — jak wyciąganie miecza','katana tricep extension',1,[3,2,2]],
+  ['Prostowanie nad głową z hantlem','hantle',0,'Oburącz, łokcie skierowane w przód','dumbbell overhead tricep extension',0,[3,2,2]],
+  ['Wyciskanie francuskie sztangą łamaną','sztanga łamana',0,'Sztanga za głowę, nie do czoła — więcej rozciągnięcia','ez bar skull crusher',0,[3,2,2]],
+  ['PJR pullover','hantle',0,'Leżąc, hantel za głowę na ugiętych łokciach, potem prostuj nad klatkę','pjr pullover',1,[3,2,2]]],'Ramię nad głową — wtedy ta głowa jest najmocniej rozciągnięta'],
  ['tri-lat','Głowa boczna i przyśrodkowa',[
-  ['Prostowanie na wyciągu','wyciąg',0,'Łokcie przy tułowiu, pełny wyprost'],
-  ['JM press','maszyna Smitha',1,'Coś pomiędzy wyciskaniem wąsko a francuzem'],
-  ['Wyciskanie wąskim chwytem','sztanga',1,'Dłonie na szerokość barków'],
-  ['Dipy (pompki na poręczach)','poręcze',1,'Tułów pionowo — więcej tricepsa']]]]],
+  ['Prostowanie na wyciągu','wyciąg',0,'Łokcie przy tułowiu, pełny wyprost','tricep pushdown',0,[1,3,3]],
+  ['Prostowanie jednorącz na wyciągu','wyciąg',0,'Jedną ręką, łokieć przy boku; możesz podchwytem','single arm cable tricep pushdown',1,[1,3,3]],
+  ['Prostowanie w poprzek ciała na wyciągu','wyciąg',0,'Linka z przeciwnej strony na wysokości barków, prostuj rękę w bok przed sobą','cross body cable tricep extension',1,[2,3,3]],
+  ['JM press','sztanga / Smith',1,'Wąsko, łokcie w przód; sztanga w dół w stronę brody, potem wypchnij. Miks wyciskania wąsko i francuza','jm press',1,[2,3,3]],
+  ['Tate press','hantle',0,'Leżąc, łokcie na boki, hantle opuszczaj na klatkę i prostuj','tate press',1,[1,3,3]],
+  ['Wyciskanie wąskim chwytem','sztanga',1,'Dłonie na szerokość barków','close grip bench press',0,[1,3,3]],
+  ['Dipy (pompki na poręczach)','poręcze',1,'Tułów pionowo — więcej tricepsa','tricep dips',0,[1,3,3]],
+  ['Kickback tricepsa na wyciągu','wyciąg',0,'Pochylony, ramię nieruchomo wzdłuż tułowia, prostuj do tyłu','cable tricep kickback',1,[1,3,3]]],'Ramię przy tułowiu i ciężko']]],
 ['Przedramię',[
  ['fa-flex','Zginacze',[
-  ['Uginanie nadgarstków','hantle',0,'Przedramiona na ławce, pełny zakres'],
-  ['Uginanie nadgarstków za plecami','sztanga',0,'Sztanga za plecami, ruch tylko w nadgarstkach']]],
+  ['Uginanie nadgarstków','hantle',0,'Przedramiona na ławce, pełny zakres','dumbbell wrist curl'],
+  ['Uginanie nadgarstków za plecami','sztanga',0,'Sztanga za plecami, ruch tylko w nadgarstkach','behind the back wrist curl']],'Dłoń do góry'],
  ['fa-ext','Prostowniki',[
-  ['Odwrotne uginanie nadgarstków','hantle',0,'Nachwyt, lekki ciężar, powoli']]],
+  ['Odwrotne uginanie nadgarstków','hantle',0,'Nachwyt, lekki ciężar, powoli','reverse wrist curl'],
+  ['Wrist roller (zwijanie linki)','wałek z linką',0,'Zwijaj i rozwijaj ciężarek na lince, ręce prosto przed sobą','wrist roller',1]],'Dłoń w dół'],
  ['fa-sup','Odwracacz (supinacja)',[
-  ['Supinacja z hantlem','hantle',0,'Trzymaj hantel za jeden koniec i obracaj dłoń'],
-  ['Supinacja na wyciągu','wyciąg',0,'Rączka z boku, obrót dłoni do góry']]]]],
+  ['Supinacja z hantlem','hantle',0,'Trzymaj hantel za jeden koniec i obracaj dłoń','dumbbell supination'],
+  ['Supinacja na wyciągu','wyciąg',0,'Rączka z boku, obrót dłoni do góry','cable supination']],'Obrót dłoni']]],
 ['Nogi',[
  ['quad','Czworogłowy uda',[
-  ['Prostowanie nóg','maszyna',0,'Odchyl oparcie — mocniej pracuje mięsień prosty uda'],
-  ['Pendulum squat','maszyna',1,'Głęboko, kontrolowane opuszczanie'],
-  ['Hack squat','maszyna',1,'Stopy niżej na platformie — więcej czworogłowych'],
-  ['Suwnica (wypychanie nóg)','maszyna',1,'Stopy nisko i wąsko — więcej czworogłowych'],
-  ['Przysiad ze sztangą','sztanga',1,'Pełny zakres, kolana w linii stóp'],
-  ['Przysiad na Smithie','maszyna Smitha',1,'Stopy lekko przed sztangą'],
-  ['Bułgarski przysiad','hantle',1,'Tułów prosto — więcej czworogłowych']]],
+  ['Prostowanie nóg','maszyna',0,'Odchyl oparcie — mocniej pracuje mięsień prosty uda','leg extension'],
+  ['Pendulum squat','maszyna',1,'Głęboko, kontrolowane opuszczanie','pendulum squat',1],
+  ['Hack squat','maszyna',1,'Stopy niżej na platformie — więcej czworogłowych','hack squat'],
+  ['Suwnica (wypychanie nóg)','maszyna',1,'Stopy nisko i wąsko — więcej czworogłowych','leg press'],
+  ['Przysiad ze sztangą','sztanga',1,'Pełny zakres, kolana w linii stóp','barbell back squat'],
+  ['Przysiad na Smithie','maszyna Smitha',1,'Stopy lekko przed sztangą','smith machine squat'],
+  ['Bułgarski przysiad','hantle',1,'Tułów prosto — więcej czworogłowych','bulgarian split squat'],
+  ['ATG split squat','hantle',1,'Kolano przedniej nogi daleko za palce, tylna noga prawie prosta','atg split squat',1],
+  ['Sissy squat','masa ciała',0,'Kolana w przód, ciało w linii od kolan do głowy; trzymaj się czegoś','sissy squat',1],
+  ['Reverse nordic','masa ciała',0,'Na kolanach, odchylaj się w tył z prostymi biodrami','reverse nordic curl',1]],'Prostowanie kolana'],
  ['ham','Dwugłowy uda',[
-  ['Uginanie nóg siedząc','maszyna',0,'Zwykle lepsze niż leżąc — mięsień pracuje w rozciągnięciu'],
-  ['Uginanie nóg leżąc','maszyna',0,'Biodra dociśnięte do ławki'],
-  ['Martwy ciąg rumuński','sztanga',1,'Biodra w tył, sztanga blisko nóg'],
-  ['Ławka rzymska (hiperekstensja)','ławka',1,'Ruch z bioder, lekko pochyl głowę'],
-  ['Nordic curl','masa ciała',0,'Bardzo powolne opuszczanie — trudne']]],
+  ['Uginanie nóg siedząc','maszyna',0,'Pochyl tułów w przód — mięsień pracuje w większym rozciągnięciu','seated leg curl',1],
+  ['Uginanie nóg leżąc','maszyna',0,'Biodra dociśnięte do ławki','lying leg curl'],
+  ['Martwy ciąg rumuński','sztanga',1,'Biodra w tył, sztanga blisko nóg','romanian deadlift'],
+  ['Martwy ciąg rumuński B-stance','hantle',1,'Prawie na jednej nodze, druga tylko dla równowagi','b stance rdl',1],
+  ['Ławka rzymska (hiperekstensja)','ławka',1,'Ruch z bioder, lekko pochyl głowę','back extension hamstrings'],
+  ['Nordic curl','masa ciała',0,'Bardzo powolne opuszczanie — trudne','nordic hamstring curl',1]],'Zginanie kolana i ruch z bioder'],
  ['adductor','Przywodziciele',[
-  ['Przywodzenie na maszynie','maszyna',0,'Pełne rozciągnięcie, tułów lekko w przód'],
-  ['Przysiad sumo z hantlem','hantle',1,'Szeroko, palce na zewnątrz'],
-  ['Copenhagen plank','masa ciała',0,'Podpór bokiem, górna noga na ławce']]],
- ['calf','Łydki',[
-  ['Wspięcia na palce stojąc','maszyna',0,'Pauza 1–2 s w rozciągnięciu na dole'],
-  ['Wspięcia na palce jednonóż','hantle',0,'Na stopniu, pełny zakres'],
-  ['Wspięcia na palce siedząc','maszyna',0,'Kolana zgięte — pracuje mięsień płaszczkowaty'],
-  ['Wspięcia na suwnicy','maszyna',0,'Pełny zakres, bez sprężynowania']]]]],
+  ['Przywodzenie na maszynie','maszyna',0,'Pełne rozciągnięcie, tułów lekko w przód','hip adduction machine'],
+  ['Przysiad sumo z hantlem','hantle',1,'Szeroko, palce na zewnątrz','dumbbell sumo squat'],
+  ['Copenhagen plank','masa ciała',0,'Podpór bokiem, górna noga na ławce','copenhagen plank',1]]],
+ ['calf','Łydki i piszczel',[
+  ['Wspięcia na palce stojąc','maszyna',0,'Pauza 1–2 s w rozciągnięciu na dole','standing calf raise'],
+  ['Wspięcia na palce jednonóż','hantle',0,'Na stopniu, pełny zakres','single leg calf raise'],
+  ['Wspięcia na palce siedząc','maszyna',0,'Kolana zgięte — pracuje mięsień płaszczkowaty','seated calf raise'],
+  ['Wspięcia na suwnicy','maszyna',0,'Pełny zakres, bez sprężynowania','leg press calf raise'],
+  ['Unoszenie palców (tibialis raise)','masa ciała',0,'Plecami o ścianę, pięty przed sobą — unoś palce. Przód piszczela, zdrowsze kolana','tibialis raise',1]]]]],
 ['Pośladki',[
  ['glute-max','Pośladek wielki',[
-  ['Hip thrust','sztanga',1,'Pauza na górze, broda do klatki'],
-  ['Hip thrust na maszynie','maszyna',1,'Szybkie ustawienie, łatwo dodawać ciężar'],
-  ['Wykroki chodzone','hantle',1,'Dłuższy krok — więcej pośladków'],
-  ['Bułgarski przysiad z pochyleniem','hantle',1,'Tułów w przód — więcej pośladków']]],
+  ['Hip thrust','sztanga',1,'Pauza na górze, broda do klatki','barbell hip thrust',1],
+  ['Hip thrust na maszynie','maszyna',1,'Szybkie ustawienie, łatwo dodawać ciężar','hip thrust machine'],
+  ['Hiperekstensja 45° na pośladki','ławka',1,'Plecy lekko zaokrąglone, stopy na zewnątrz, ruch z bioder','45 degree back extension glutes',1],
+  ['Kickback nogą na wyciągu','wyciąg',0,'Lekko pochylony, noga w tył i lekko na zewnątrz','cable glute kickback',1],
+  ['Wykroki chodzone','hantle',1,'Dłuższy krok — więcej pośladków','walking lunges'],
+  ['Bułgarski przysiad z pochyleniem','hantle',1,'Tułów w przód — więcej pośladków','glute focused bulgarian split squat']],'Prostowanie biodra'],
  ['glute-med','Pośladek średni',[
-  ['Odwodzenie na maszynie','maszyna',0,'Pochyl tułów w przód — mocniej pracuje pośladek'],
-  ['Odwodzenie na wyciągu','wyciąg',0,'Noga w bok, bez bujania tułowiem'],
-  ['Odwodzenie nogi w leżeniu bokiem','masa ciała',0,'Powoli, z pauzą na górze']]]]],
+  ['Odwodzenie na maszynie','maszyna',0,'Pochyl tułów w przód — mocniej pracuje pośladek','hip abduction machine lean forward',1],
+  ['Odwodzenie na wyciągu','wyciąg',0,'Noga w bok, bez bujania tułowiem','cable hip abduction'],
+  ['Odwodzenie nogi w leżeniu bokiem','masa ciała',0,'Powoli, z pauzą na górze','side lying hip abduction']],'Noga w bok']]],
 ['Brzuch',[
  ['abs','Prosty brzucha',[
-  ['Spięcia brzucha na wyciągu','wyciąg',0,'Zaokrąglaj kręgosłup, biodra nieruchome'],
-  ['Unoszenie nóg w zwisie','drążek',0,'Podwijaj miednicę, bez bujania'],
-  ['Spięcia na maszynie','maszyna',0,'Łatwo dokładać ciężar'],
-  ['Kółko do brzucha','kółko',0,'Nie wyginaj odcinka lędźwiowego']]],
+  ['Spięcia brzucha na wyciągu','wyciąg',0,'Zaokrąglaj kręgosłup, biodra nieruchome','cable crunch'],
+  ['Unoszenie nóg w zwisie','drążek',0,'Podwijaj miednicę, bez bujania','hanging leg raise'],
+  ['Spięcia na maszynie','maszyna',0,'Łatwo dokładać ciężar','ab crunch machine'],
+  ['Kółko do brzucha','kółko',0,'Nie wyginaj odcinka lędźwiowego','ab wheel rollout',1],
+  ['Dead bug','masa ciała',0,'Lędźwie przyklejone do podłogi, powoli przeciwna ręka i noga','dead bug exercise',1]]],
  ['obl','Skośne brzucha',[
-  ['Pallof press','wyciąg',0,'Opieraj się rotacji, ręce prosto przed sobą'],
-  ['Skłony boczne z hantlem','hantle',0,'Powoli, pełny zakres'],
-  ['Woodchopper na wyciągu','wyciąg',0,'Rotacja z tułowia, ręce prosto']]]]]
+  ['Pallof press','wyciąg',0,'Opieraj się rotacji, ręce prosto przed sobą','pallof press'],
+  ['Skłony boczne z hantlem','hantle',0,'Powoli, pełny zakres','dumbbell side bend'],
+  ['Woodchopper na wyciągu','wyciąg',0,'Rotacja z tułowia, ręce prosto','cable woodchopper']]]]]
 ];
+const HEADS=['długa','boczna','przyśr.'];
+const PINFO={
+ Klatka:'Kąt decyduje: ławka płasko to środek klatki, skos ok. 30° to górna, ruch z góry w dół (dipy, linki z góry) to dolna. Wyciskania dają ciężar, rozpiętki i pec deck rozciągnięcie.',
+ Plecy:'Łokcie blisko tułowia i ciągnięcie w dół albo do biodra to najszerszy (plecy „w literę V”). Łokcie szeroko i ściąganie łopatek to środek pleców. Szrugsy to kaptury.',
+ Barki:'Przedni akton pracuje przy każdym wyciskaniu (też na klatce), więc zwykle nie trzeba go dobijać. Szerokość barków daje boczny akton: wznosy bokiem. Tylny: odwrotne rozpiętki i face pull.',
+ Biceps:'Ramię za tułowiem (Bayesian, uginanie na ławce skośnej) to głowa długa. Ramię przed tułowiem (modlitewnik, spider curl) to głowa krótka. Chwyt neutralny albo nachwyt (młotkowe, odwrotne) to mięsień ramienny i przedramię.',
+ Przedramię:'Dłoń do góry pracują zginacze, dłoń w dół prostowniki, obrót dłoni odwracacz (pomaga też bicepsowi).',
+ Nogi:'Prostowanie kolana (przysiady, prostowanie nóg) to czworogłowy. Zginanie kolana i ruch z bioder (uginanie nóg, martwy ciąg rumuński) to dwugłowy. Uginanie siedząc zwykle daje więcej niż leżąc, bo mięsień jest bardziej rozciągnięty.',
+ Pośladki:'Prostowanie biodra (hip thrust, wykroki, hiperekstensja na pośladki) to pośladek wielki. Noga w bok (odwodzenie) to pośladek średni.',
+ Brzuch:'Zwijanie tułowia to prosty brzucha. Rotacja albo opieranie się rotacji to skośne.'
+};
 const G={},PARTS=[],ALLX=[];
-LIB.forEach(([p,gs])=>{PARTS.push(p);gs.forEach(([id,h,xs])=>{G[id]={id,h,p,xs:xs.map(([n,eq,c,tip])=>({n,eq,c,tip,g:id}))};ALLX.push(...G[id].xs)})});
-const headOf=t=>G[t]?.h||'';
+LIB.forEach(([p,gs])=>{PARTS.push(p);gs.forEach(([id,h,xs,d])=>{G[id]={id,h,p,d:d||'',xs:xs.map(([n,eq,c,tip,en,tt,hd])=>({n,eq,c,tip,en:en||'',tt:!!tt,hd:hd||null,g:id}))};ALLX.push(...G[id].xs)})});
+const headOf=t=>{const g=G[t];return !g?'':/^Głowa/.test(g.h)?g.p+' – '+g.h.toLowerCase():g.h};
+const libX=n=>ALLX.find(x=>norm(x.n)===norm(n));
+const vidQ=n=>{const x=libX(n);return encodeURIComponent(x?.en?x.en+' form':String(n||''))};
+const ttUrl=n=>'https://www.tiktok.com/search?q='+vidQ(n);
+const ytUrl=n=>'https://www.youtube.com/results?search_query='+vidQ(n);
+const partLabel=p=>p==='TT'?'Z TikToka':p;
+const partChips=(act,cur,q)=>['TT',...PARTS].map(p=>`<button class="chip txt${p==='TT'?' hot':''}${!q&&cur===p?' on':''}" data-act="${act}" data-p="${esc(p)}"><b>${esc(partLabel(p))}</b></button>`).join('');
+function headsHTML(h){if(!h)return '';const W=['','mało','średnio','dużo'];return `<span class="hds" role="img" aria-label="Triceps: ${HEADS.map((n,i)=>n+' '+W[h[i]]).join(', ')}">${HEADS.map((n,i)=>`<span><span class="hn">${n}</span>${[1,2,3].map(k=>`<b${k<=h[i]?' class="on"':''}></b>`).join('')}</span>`).join('')}</span>`}
 const partOf=t=>G[t]?.p||'';
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 const fold=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
@@ -594,8 +668,8 @@ function editSess(date,day,fn){
 function entries(date,day){
   const items=sessOf(date,day)?.items||{};
   const out=exOf(day.id).map(ex=>{const it=items[ex.id],sw=!!it?.orig;
-    return {k:ex.id,ex,it,name:sw?it.name:ex.name,target:sw?(it.target||''):tgt(ex),muscle:sw?headOf(it.target):(ex.muscle||headOf(tgt(ex))),sets:ex.sets,reps:ex.reps,rest:+ex.rest||90,tip:sw?'':ex.note,orig:sw?ex.name:''}});
-  for(const[k,it]of Object.entries(items))if(it.extra)out.push({k,ex:null,it,name:it.name,target:it.target||'',muscle:it.muscle||headOf(it.target),sets:it.tS||'2',reps:it.reps||'6–8',rest:+it.rest||90,tip:'',extra:true});
+    return {k:ex.id,ex,it,name:sw?it.name:ex.name,target:sw?(it.target||''):tgt(ex),muscle:sw?headOf(it.target):(ex.muscle||headOf(tgt(ex))),sets:ex.sets,reps:ex.reps,rest:+ex.rest||90,tip:sw?(libX(it.name)?.tip||''):ex.note,orig:sw?ex.name:''}});
+  for(const[k,it]of Object.entries(items))if(it.extra)out.push({k,ex:null,it,name:it.name,target:it.target||'',muscle:it.muscle||headOf(it.target),sets:it.tS||'2',reps:it.reps||'6–8',rest:+it.rest||90,tip:libX(it.name)?.tip||'',extra:true});
   return out;
 }
 function editItem(date,day,e,fn){
@@ -683,7 +757,7 @@ function exCard(e,i,date){
       <label><input id="w-${esc(e.k)}-${j}" data-f="w" inputmode="decimal" autocomplete="off" placeholder="${esc(L?.w||'')}" value="${esc(x.w||'')}" aria-label="Seria ${j+1}: ciężar w kg"><span>kg</span></label>
       <label><input id="r-${esc(e.k)}-${j}" data-f="r" inputmode="numeric" autocomplete="off" placeholder="${esc(L?.r||'')}" value="${esc(x.r||'')}" aria-label="Seria ${j+1}: powtórzenia"><span>powt.</span></label>
       <button class="ck" data-act="check" aria-pressed="${!!x.d}" aria-label="Seria ${j+1} zrobiona">✓</button></div>`}).join('')}
-    <div class="acts"><button class="mini" data-act="addset">+ Seria</button>${sets.length>Math.max(1,range(e.sets).max)?'<button class="mini" data-act="delset">− Seria</button>':''}<button class="mini" data-act="swap">Zamień</button>${showNote?'':'<button class="mini" data-act="note">Notatka</button>'}${e.extra?'<button class="mini danger" data-act="delextra">Usuń</button>':''}</div>
+    <div class="acts"><button class="mini" data-act="addset">+ Seria</button>${sets.length>Math.max(1,range(e.sets).max)?'<button class="mini" data-act="delset">− Seria</button>':''}<button class="mini" data-act="swap">Zamień</button><a class="mini" href="${ttUrl(e.name)}" target="_blank" rel="noopener">▶ Jak robić</a>${showNote?'':'<button class="mini" data-act="note">Notatka</button>'}${e.extra?'<button class="mini danger" data-act="delextra">Usuń</button>':''}</div>
     ${showNote?`<input class="exnote" id="note-${esc(e.k)}" data-f="note" autocomplete="off" placeholder="Notatka, np. ustawienie maszyny" value="${esc(it?.note||'')}" aria-label="Notatka do ćwiczenia">`:''}
   </div></article>`;
 }
@@ -754,17 +828,43 @@ function vPostep(){
 
 /* ---------- library ---------- */
 function libMatch(q,part){
-  const f=fold(q);
-  return Object.values(G).filter(g=>f||g.p===part).map(g=>({g,xs:f?g.xs.filter(x=>fold(x.n+' '+x.eq+' '+g.h+' '+g.p).includes(f)):g.xs})).filter(r=>r.xs.length);
+  const f=fold(q),tt=part==='TT';
+  return Object.values(G).filter(g=>f||tt||g.p===part).map(g=>({g,xs:f?g.xs.filter(x=>fold(x.n+' '+x.eq+' '+g.h+' '+g.p+' '+x.en+(x.tt?' tiktok':'')).includes(f)):tt?g.xs.filter(x=>x.tt):g.xs})).filter(r=>r.xs.length);
+}
+function triInfo(){
+  const mine=[];
+  days().forEach(d=>exOf(d.id).forEach(e=>{const t=tgt(e);if(t==='tri-long'||t==='tri-lat')mine.push({d,e,h:libX(e.name)?.hd||(t==='tri-long'?[3,2,2]:[1,3,3])})}));
+  return `<div class="card pinfo">
+   <h3>Triceps: która głowa kiedy pracuje</h3>
+   <dl class="heads3">
+    <div><dt>Głowa długa</dt><dd>Największa. Jako jedyna biegnie aż do łopatki, więc pracuje najmocniej, gdy <b>ramię jest nad głową</b> i mięsień jest rozciągnięty. Daje „grubość” ręki.</dd></div>
+    <div><dt>Głowa boczna</dt><dd>Zewnętrzna „podkowa” widoczna z boku. Najmocniej przy <b>ciężkich ruchach z ramieniem przy tułowiu</b>: JM press, wyciskanie wąsko, dipy, prostowanie na wyciągu.</dd></div>
+    <div><dt>Głowa przyśrodkowa</dt><dd>Leży pod spodem i pracuje przy <b>każdym</b> prostowaniu łokcia.</dd></div>
+   </dl>
+   <p class="rule">Na każdym treningu tricepsa: <b>1 ćwiczenie nad głową + 1 ciężkie z ramieniem przy tułowiu</b>. Np. prostowanie jednorącz nad głową + JM press to cały triceps.</p>
+   <p class="mute sm">W badaniu Maeo i in. (2023) prostowanie nad głową dało ok. 1,5 raza większy przyrost głowy długiej niż to samo ćwiczenie z ramieniem przy tułowiu.</p>
+   ${mine.length?`<h4>W Twoim planie</h4>${mine.map(m=>`<div class="mrow"><span><b>${esc(m.e.name)}</b><small>${esc(m.d.name)}</small></span>${headsHTML(m.h)}</div>`).join('')}`:''}
+   <p class="mute sm">Kwadraciki przy ćwiczeniach: jak mocno pracuje dana głowa (w przybliżeniu).</p>
+  </div>`;
+}
+function partInfo(p){
+  if(p==='TT')return `<div class="card pinfo"><h3>Popularne na TikToku</h3><p>Ćwiczenia, które często widać na TikToku i Instagramie. Pod każdym masz linki do filmików z techniką.</p></div>`;
+  if(p==='Triceps')return triInfo();
+  return PINFO[p]?`<div class="card pinfo"><h3>Jak trafić w daną głowę</h3><p>${esc(PINFO[p])}</p></div>`:'';
+}
+function libItem(x,g){
+  const ip=inPlan(x.n);
+  return `<div class="lx"><div class="lxm"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small>${headsHTML(x.hd)}<span class="vid"><a href="${ttUrl(x.n)}" target="_blank" rel="noopener">▶ TikTok</a><a href="${ytUrl(x.n)}" target="_blank" rel="noopener">▶ YouTube</a></span></div><button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div>`;
 }
 function vLibList(){
-  const rs=libMatch(ui.libq,ui.libp);
-  if(!rs.length)return `<p class="mute" style="margin-top:16px">Nic nie znaleziono dla „${esc(ui.libq)}”.</p>`;
-  return rs.map(({g,xs})=>`<section class="lg"><h3>${esc(g.h)}${ui.libq?`<small>${esc(g.p)}</small>`:''}</h3>${xs.map(x=>{const ip=inPlan(x.n);return `<div class="lx"><b>${esc(x.n)}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small><button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div>`}).join('')}</section>`).join('');
+  const rs=libMatch(ui.libq,ui.libp),wide=!!ui.libq||ui.libp==='TT';
+  const top=ui.libq?'':partInfo(ui.libp);
+  if(!rs.length)return top+`<p class="mute" style="margin-top:16px">Nic nie znaleziono dla „${esc(ui.libq)}”.</p>`;
+  return top+rs.map(({g,xs})=>`<section class="lg"><h3>${esc(g.h)}${wide?`<small>${esc(g.p)}</small>`:''}</h3>${g.d&&!wide?`<p class="gd">${esc(g.d)}</p>`:''}${xs.map(x=>libItem(x,g)).join('')}</section>`).join('');
 }
 function vLib(){
   return `<label class="fl"><span>Szukaj</span><input type="search" id="libq" autocomplete="off" placeholder="np. barki, biceps, wyciąg" value="${esc(ui.libq)}"></label>
-  <div class="scrollx" style="margin-top:12px">${PARTS.map(p=>`<button class="chip txt${!ui.libq&&ui.libp===p?' on':''}" data-act="libp" data-p="${esc(p)}"><b>${esc(p)}</b></button>`).join('')}</div>
+  <div class="scrollx" style="margin-top:12px">${partChips('libp',ui.libp,ui.libq)}</div>
   <div id="liblist">${vLibList()}</div>
   <p class="hint" style="margin-top:18px">Zasada z Twojego planu: 6–8 powt. blisko upadku. Wielostawowe — przerwa 2–3 min, izolacje — 1–1,5 min.</p>`;
 }
@@ -832,7 +932,7 @@ function drawSheet(){
   }
   $('#shtop').innerHTML=`${s.from?`<p class="mute">Zamiast: <b>${esc(s.from)}</b>${s.t?' · '+esc(headOf(s.t)):''}</p>`:''}
     <input type="search" id="shq" autocomplete="off" placeholder="Szukaj albo wpisz własne" value="${esc(s.q)}" aria-label="Szukaj ćwiczenia">
-    <div class="scrollx">${PARTS.map(p=>`<button class="chip txt${!s.q&&s.part===p?' on':''}" data-act="shp" data-p="${esc(p)}"><b>${esc(p)}</b></button>`).join('')}</div>
+    <div class="scrollx">${partChips('shp',s.part,s.q)}</div>
     ${s.mode==='swap'?`<label class="chk"><input type="checkbox" id="shperm"${s.perm?' checked':''}> Zmień też na stałe w planie</label>`:''}`;
   drawSheetList();
 }
@@ -841,7 +941,7 @@ function drawSheetList(){
   let rs=libMatch(s.q,s.part);
   if(!s.q&&s.t)rs.sort((a,b)=>(b.g.id===s.t)-(a.g.id===s.t));
   const own=s.q.trim()&&!ALLX.some(x=>norm(x.n)===norm(s.q))?`<button class="opt" data-act="pickown"><b>+ Własne: „${esc(s.q.trim())}”</b><small>Dodaj z tą nazwą</small></button>`:'';
-  $('#shl').innerHTML=own+rs.map(({g,xs})=>`<h3>${esc(g.h)}${s.q?' · '+esc(g.p):''}${g.id===s.t&&!s.q?' (ten sam mięsień)':''}</h3>${xs.map(x=>`<button class="opt${norm(x.n)===norm(s.from)?' cur':''}" data-act="lpick" data-n="${esc(x.n)}" data-t="${g.id}"><b>${esc(x.n)}</b><small>${esc(x.eq)} · ${esc(x.tip)}</small>${inPlan(x.n).length?'<i>w planie</i>':''}</button>`).join('')}`).join('')+(s.mode==='plan'?'<button class="opt" data-act="pickblank"><b>Puste ćwiczenie</b><small>Wpiszę wszystko sam</small></button>':'');
+  $('#shl').innerHTML=own+rs.map(({g,xs})=>`<h3>${esc(g.h)}${s.q||s.part==='TT'?' · '+esc(g.p):''}${g.id===s.t&&!s.q?' (ten sam mięsień)':''}</h3>${xs.map(x=>`<button class="opt${norm(x.n)===norm(s.from)?' cur':''}" data-act="lpick" data-n="${esc(x.n)}" data-t="${g.id}"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}</small>${headsHTML(x.hd)}${inPlan(x.n).length?'<i>w planie</i>':''}</button>`).join('')}`).join('')+(s.mode==='plan'?'<button class="opt" data-act="pickblank"><b>Puste ćwiczenie</b><small>Wpiszę wszystko sam</small></button>':'');
 }
 function applyPick(name,t){
   const s=ui.sheet,x=ALLX.find(z=>norm(z.n)===norm(name)),rest=x?restFor(x):90;
