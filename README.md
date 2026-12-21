@@ -2,11 +2,15 @@
 
 Aplikacja na telefon do planu treningowego Push / Pull / Legs / Upper / Lower.
 
-- zapisywanie serii (ciężar × powtórzenia), odhaczanie i minutnik przerwy,
-- podpowiedź „Dołóż ciężar”, gdy zrobisz górę zakresu powtórzeń we wszystkich seriach,
-- postęp tydzień po tygodniu, historia ćwiczeń i wykres wagi ciała,
-- pełna edycja planu i zasad,
-- działa bez internetu; dane są zapisane tylko w telefonie (kopia zapasowa w zakładce Plan).
+Pięć zakładek na dole ekranu:
+
+- **Trening**: serie (ciężar × powtórzenia), odhaczanie, minutnik przerwy i podpowiedź „Dołóż ciężar”. Możesz wybrać inny trening niż w planie, zamienić ćwiczenie albo dodać takie spoza planu. Gotowe ćwiczenia się zwijają.
+- **Kalendarz**: miesiąc z tym, co faktycznie zrobiłeś. Stuknij dzień i zaznacz trening, także wstecz.
+- **Postęp**: podsumowanie tygodnia, waga ciała z wykresem i wyniki każdego ćwiczenia tydzień po tygodniu.
+- **Ćwiczenia**: przykładowe ćwiczenia na każdą partię i głowę mięśnia, z dodawaniem do planu jednym stuknięciem.
+- **Plan**: pełna edycja dni, ćwiczeń, zasad i bloku treningowego oraz kopia zapasowa.
+
+Działa bez internetu. Dane są zapisane tylko w telefonie (kopia zapasowa w zakładce Plan).
 
 ## Instalacja na telefonie
 
