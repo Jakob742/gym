@@ -235,7 +235,9 @@ body.tmr main{padding-bottom:calc(var(--nav) + 110px)}
 .lx .inp{color:var(--ok);font-weight:600}
 .lx .mini{flex:none}
 .gd{color:var(--mute);font-size:14px;margin-top:2px}
-.vid{display:flex;gap:16px}
+.vid{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.vid>span{font-size:14px;color:var(--mute)}
+.exb>.vid{margin-top:6px}
 .vid a{font-size:14px;font-weight:600;color:var(--acc);text-decoration:none;padding:7px 0}
 a.mini{display:inline-flex;align-items:center;text-decoration:none}
 .tt{font:600 11px/1 Barlow,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--accs);color:var(--acc);vertical-align:2px;margin-left:4px;white-space:nowrap}
@@ -558,9 +560,16 @@ const G={},PARTS=[],ALLX=[];
 LIB.forEach(([p,gs])=>{PARTS.push(p);gs.forEach(([id,h,xs,d])=>{G[id]={id,h,p,d:d||'',xs:xs.map(([n,eq,c,tip,en,tt,hd])=>({n,eq,c,tip,en:en||'',tt:!!tt,hd:hd||null,g:id}))};ALLX.push(...G[id].xs)})});
 const headOf=t=>{const g=G[t];return !g?'':/^Głowa/.test(g.h)?g.p+' – '+g.h.toLowerCase():g.h};
 const libX=n=>ALLX.find(x=>norm(x.n)===norm(n));
-const vidQ=n=>{const x=libX(n);return encodeURIComponent(x?.en?x.en+' form':String(n||''))};
-const ttUrl=n=>'https://www.tiktok.com/search?q='+vidQ(n);
-const ytUrl=n=>'https://www.youtube.com/results?search_query='+vidQ(n);
+/* English search phrases for plan names that are not in the library */
+const EN={'lat pulldown':'lat pulldown','ohp':'overhead press','odwodzenie / hip thrust':'hip thrust','pendulum squat (albo suwnica)':'pendulum squat',
+ 'prostowanie na wyciągu / jm press':'jm press','prostowanie nad głową':'overhead tricep extension','spięcia brzucha':'cable crunch',
+ 'supinacja z hantlem / na wyciągu':'dumbbell supination','szrugsy (wyciąg albo hantle)':'shrugs','uginanie młotkowe / odwrotne (górna połowa)':'hammer curl',
+ 'wiosłowanie szerokim chwytem':'wide grip row','ławka rzymska':'back extension'};
+const vidQ=n=>{const en=libX(n)?.en||EN[norm(n)];return en?en+' form':String(n||'')};
+/* TikTok's own web search drops the query on iPhone, so list TikTok videos through Google's video tab */
+const ttUrl=n=>'https://www.google.com/search?udm=7&q='+encodeURIComponent('site:tiktok.com '+vidQ(n));
+const ytUrl=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(vidQ(n));
+const vidLinks=(n,lead)=>`<span class="vid">${lead?`<span>${lead}</span>`:''}<a href="${ttUrl(n)}" target="_blank" rel="noopener">▶ TikTok</a><a href="${ytUrl(n)}" target="_blank" rel="noopener">▶ YouTube</a></span>`;
 const partLabel=p=>p==='TT'?'Z TikToka':p;
 const partChips=(act,cur,q)=>['TT',...PARTS].map(p=>`<button class="chip txt${p==='TT'?' hot':''}${!q&&cur===p?' on':''}" data-act="${act}" data-p="${esc(p)}"><b>${esc(partLabel(p))}</b></button>`).join('');
 function headsHTML(h){if(!h)return '';const W=['','mało','średnio','dużo'];return `<span class="hds" role="img" aria-label="Triceps: ${HEADS.map((n,i)=>n+' '+W[h[i]]).join(', ')}">${HEADS.map((n,i)=>`<span><span class="hn">${n}</span>${[1,2,3].map(k=>`<b${k<=h[i]?' class="on"':''}></b>`).join('')}</span>`).join('')}</span>`}
@@ -772,7 +781,8 @@ function exCard(e,i,date){
       <label><input id="w-${esc(e.k)}-${j}" data-f="w" inputmode="decimal" autocomplete="off" placeholder="${esc(L?.w||'')}" value="${esc(x.w||'')}" aria-label="Seria ${j+1}: ciężar w kg"><span>kg</span></label>
       <label><input id="r-${esc(e.k)}-${j}" data-f="r" inputmode="numeric" autocomplete="off" placeholder="${esc(L?.r||'')}" value="${esc(x.r||'')}" aria-label="Seria ${j+1}: powtórzenia"><span>powt.</span></label>
       <button class="ck" data-act="check" aria-pressed="${!!x.d}" aria-label="Seria ${j+1} zrobiona">✓</button></div>`}).join('')}
-    <div class="acts"><button class="mini" data-act="addset">+ Seria</button>${sets.length>Math.max(1,range(e.sets).max)?'<button class="mini" data-act="delset">− Seria</button>':''}<button class="mini" data-act="swap">Zamień</button><a class="mini" href="${ttUrl(e.name)}" target="_blank" rel="noopener">▶ Jak robić</a>${showNote?'':'<button class="mini" data-act="note">Notatka</button>'}${e.extra?'<button class="mini danger" data-act="delextra">Usuń</button>':''}</div>
+    <div class="acts"><button class="mini" data-act="addset">+ Seria</button>${sets.length>Math.max(1,range(e.sets).max)?'<button class="mini" data-act="delset">− Seria</button>':''}<button class="mini" data-act="swap">Zamień</button>${showNote?'':'<button class="mini" data-act="note">Notatka</button>'}${e.extra?'<button class="mini danger" data-act="delextra">Usuń</button>':''}</div>
+    ${vidLinks(e.name,'Jak robić:')}
     ${showNote?`<input class="exnote" id="note-${esc(e.k)}" data-f="note" autocomplete="off" placeholder="Notatka, np. ustawienie maszyny" value="${esc(it?.note||'')}" aria-label="Notatka do ćwiczenia">`:''}
   </div></article>`;
 }
@@ -869,7 +879,7 @@ function partInfo(p){
 }
 function libItem(x,g){
   const ip=inPlan(x.n);
-  return `<div class="lx"><div class="lxm"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small>${headsHTML(x.hd)}<span class="vid"><a href="${ttUrl(x.n)}" target="_blank" rel="noopener">▶ TikTok</a><a href="${ytUrl(x.n)}" target="_blank" rel="noopener">▶ YouTube</a></span></div><button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div>`;
+  return `<div class="lx"><div class="lxm"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small>${headsHTML(x.hd)}${vidLinks(x.n)}</div><button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div>`;
 }
 function vLibList(){
   const rs=libMatch(ui.libq,ui.libp),wide=!!ui.libq||ui.libp==='TT';
