@@ -126,7 +126,7 @@ body.tmr main{padding-bottom:calc(var(--nav) + 110px)}
 .pgb{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .pgb i{display:block;height:100%;background:var(--ok);border-radius:4px}
 .ex{background:var(--surf);border:1px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
-.exh{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px;background:none;border:0;text-align:left;color:inherit}
+.exh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:82px;padding:12px 14px 12px 12px;background:none;border:0;text-align:left;color:inherit}
 .exh .t b{display:block;font:700 21px/1.15 var(--cond)}
 .exh .t small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .exh .tg{font:700 20px/1 var(--cond);white-space:nowrap}
@@ -228,7 +228,8 @@ body.tmr main{padding-bottom:calc(var(--nav) + 110px)}
 .lg{margin-top:20px}
 .lg h3{font-size:21px;display:flex;align-items:baseline;gap:8px}
 .lg h3 small{font:500 14px Barlow,sans-serif;color:var(--mute)}
-.lx{display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px 14px;margin-top:8px}
+.lx{display:flex;gap:12px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px 10px;margin-top:8px}
+.lx .pic{--p:72px}
 .lxm{flex:1;display:flex;flex-direction:column;gap:2px}
 .lx b{font-weight:600}
 .lx small{color:var(--mute);font-size:14px;line-height:1.35}
@@ -259,7 +260,7 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none}
 .heads3 dd{margin:2px 0 0;line-height:1.45}
 .pinfo .rule{background:var(--accs);border-radius:12px;padding:10px 12px;margin-top:12px}
 .mrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-.mrow>span:first-child{flex:1}
+.mrow>.pic+span{flex:1}
 .mrow b{display:block;font-weight:600}
 .mrow small{color:var(--mute);font-size:13px}
 .mrow .hds{flex-direction:column;gap:3px;margin:0;flex:none}
@@ -267,8 +268,7 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none}
 
 /* plan editor */
 .pr{background:var(--surf);border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden}
-.prh{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;text-align:left;color:inherit}
-.prh .n{width:30px;height:30px;font-size:16px}
+.prh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:70px;padding:10px 14px 10px 12px;background:none;border:0;text-align:left;color:inherit}
 .prh b{display:block;font:700 19px/1.15 var(--cond)}
 .prh small{display:block;color:var(--mute);font-size:14px}
 .chev{color:var(--mute);font-size:22px;transition:transform .15s}
@@ -306,6 +306,57 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
 
+/* 3D: small picture with a play sign, and the player */
+.pic{--p:58px;position:relative;flex:none;width:var(--p);height:var(--p);padding:0;border:0;border-radius:13px;background:var(--surf2);overflow:hidden;color:var(--mute);display:grid;place-items:center}
+.pic>i{position:absolute;inset:0;background-image:var(--thumbs);background-size:1200% auto;background-repeat:no-repeat}
+.pic>svg{position:absolute;right:3px;bottom:3px;width:19px;height:19px;border-radius:50%;background:rgba(16,17,19,.78);fill:#fff}
+.pic.none>svg.db{position:static;width:30px;height:30px;background:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.exw,.prw{position:relative;display:flex;align-items:center}
+.exw{padding-left:12px}.prw{padding-left:12px}.prw .pic{--p:50px}
+.exw .n,.prw .n{position:absolute;left:6px;top:7px;width:24px;height:24px;font-size:15px;box-shadow:0 0 0 2px var(--surf);z-index:1;pointer-events:none}
+.ex.done .exw .n{font-size:13px;box-shadow:0 0 0 2px var(--bg)}
+.optw{display:flex;align-items:center;gap:10px;margin-top:8px}
+.optw .opt{margin-top:0;flex:1}
+.optw .pic{--p:56px;background:var(--bg)}
+.mrow .pic{--p:48px}
+.lxf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+#m3{position:fixed;inset:0;z-index:50}
+#m3 .shp{max-height:96%}
+#m3b{padding-bottom:20px}
+.stage{position:relative;height:min(46vh,440px);border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,light-dark(#fbfbfa,#2f3238),light-dark(#dcdddb,#17181b))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .25s}
+.stage.on canvas{opacity:1}
+.stage .pic{position:absolute;inset:0;margin:auto;--p:min(72%,250px);aspect-ratio:1;height:auto;background:none;border-radius:0;opacity:.55;pointer-events:none}
+.stage.err .pic{opacity:.18}
+.stage.on .pic,.stage.on .m3l{display:none}
+.stage .pic>svg:not(.db){display:none}
+.m3l{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;font-weight:600;font-size:15px}
+.m3l .pgb{height:6px;margin-top:8px;background:light-dark(#c9cbcf,#3c3f45)}
+.m3l .b{margin-top:10px}
+.sb{position:absolute;bottom:10px;min-width:46px;height:46px;border:0;border-radius:23px;background:rgba(16,17,19,.72);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center;padding:0 14px}
+.sb svg{width:22px;height:22px;fill:currentColor}
+#m3play{left:10px;padding:0;width:46px}#m3slow{right:10px}
+#m3slow[aria-pressed=true]{background:#fff;color:#121315}
+.stage:not(.on) .sb{display:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;background:var(--surf2);border-radius:12px;padding:3px;margin-top:10px}
+.seg button{min-height:42px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:600;font-size:15px;padding:0 6px;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#m3o .seg{margin:0 0 10px}
+#m3v button{font-size:14px;padding:0 2px}
+#m3o .note{margin-bottom:10px;font-size:15px;color:var(--mute)}
+#m3o .note b{color:var(--ink);font-weight:600}
+.mus{display:grid;gap:10px;margin-top:14px}
+.mus p{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 10px;align-items:baseline}
+.mus i{width:14px;height:14px;border-radius:4px;background:#e8321f;align-self:center}
+.mus .h i{background:#f59a3f}
+.mus small{color:var(--mute);font-size:14px}
+.mus b{grid-column:2;font:700 21px/1.15 var(--cond)}
+.mus .h b{font:500 15px/1.35 Barlow,sans-serif}
+.mus b::first-letter{text-transform:uppercase}
+.m3x{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.cred{font-size:13px;color:var(--mute);margin-top:22px;overflow-wrap:anywhere}
+.cred a{color:inherit}
+
 /* timer + toast */
 #timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 8px);width:min(560px,calc(100% - 20px));background:#141517;color:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;z-index:30;border:1px solid #2c2e33}
 .tin{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px}
@@ -322,7 +373,7 @@ a.mini{display:inline-flex;align-items:center;text-decoration:none}
 #toast span{padding-block:8px}
 #toast button{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:700}
 body.tmr #toast{bottom:calc(var(--nav) + 96px)}
-@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+@media(prefers-reduced-motion:reduce){.chev,.stage canvas{transition:none}}
 @media(min-width:700px){.big3 b{font-size:40px}}
 </style>
 </head>
@@ -349,6 +400,20 @@ body.tmr #toast{bottom:calc(var(--nav) + 96px)}
   <div class="shh"><h2 id="sht">Ćwiczenia</h2><button class="x" data-act="shclose" aria-label="Zamknij">✕</button></div>
   <div id="shtop"></div>
   <div id="shl" class="shl"></div>
+ </div>
+</div>
+<div id="m3" hidden>
+ <div class="shbg" data-act="m3close"></div>
+ <div class="shp" role="dialog" aria-modal="true" aria-labelledby="m3t" tabindex="-1">
+  <div class="shh"><h2 id="m3t"></h2><button class="x" data-act="m3close" aria-label="Zamknij">✕</button></div>
+  <div id="m3b" class="shl">
+   <div id="m3o"></div>
+   <div class="stage" id="m3s"><div id="m3bg"></div><div class="m3l" id="m3l" role="status"></div>
+    <button class="sb" id="m3play" data-act="m3play"></button><button class="sb" id="m3slow" data-act="m3slow" aria-pressed="false">Wolniej</button></div>
+   <div class="seg" id="m3v" role="group" aria-label="Widok"><button data-act="m3view" data-v="a">Całość</button><button data-act="m3view" data-v="m">Mięsień</button><button data-act="m3view" data-v="f">Przód</button><button data-act="m3view" data-v="s">Bok</button><button data-act="m3view" data-v="b">Tył</button></div>
+   <p class="hint">Obracaj palcem, przybliżaj dwoma palcami.</p>
+   <div id="m3i"></div>
+  </div>
  </div>
 </div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
@@ -583,7 +648,8 @@ const GUESS=[[/g[oó]rn\S* klatk/,'chest-up'],[/doln\S* klatk/,'chest-low'],[/kl
  [/supinac|odwracacz/,'fa-sup'],[/zginacze|^uginanie nadgarstków/,'fa-flex'],[/prostowniki|odwrotne uginanie nadgarstków/,'fa-ext'],
  [/biceps.*długa|bayesian/,'bi-long'],[/biceps.*krótka|modlitewnik/,'bi-short'],[/ramienn|młotkow/,'bi-brach'],[/biceps/,'bi-short'],
  [/czworogłow|prostowanie nóg|przysiad|squat|suwnic/,'quad'],[/dwugłow|uginanie nóg|rumuński/,'ham'],[/przywodz/,'adductor'],[/łydk|wspięcia/,'calf'],
- [/pośladek średni|odwodzenie/,'glute-med'],[/pośladk|hip thrust/,'glute-max'],[/skośn/,'obl'],[/brzuch|spięcia/,'abs']];
+ [/pośladek średni|odwodzenie/,'glute-med'],[/pośladk|hip thrust/,'glute-max'],[/skośn/,'obl'],[/brzuch|spięcia/,'abs'],
+ [/nad głowę|bark/,'delt-front'],[/wyciskan|pompk|rozpięt/,'chest-mid'],[/martwy ciąg/,'back-low'],[/wykrok/,'glute-max'],[/uginanie/,'bi-short']];
 function guess(x){
   const n=norm(x.name),m=norm(x.muscle);
   const ex=ALLX.find(e=>norm(e.n)===n);if(ex)return ex.g;
@@ -592,6 +658,40 @@ function guess(x){
   return '';
 }
 const tgt=x=>x&&x.target&&G[x.target]?x.target:guess(x||{});
+
+/* ---------- 3D: which movement shows an exercise ---------- */
+const D3={"js":["3d/view3d.js?v=b22c4280",669858],"data":["3d/figure.json?v=8b08269c",787475],"model":["3d/figure.glb?v=28480d1b",1955768],"thumbs":["3d/thumbs.webp?v=3aeb400c",558734]},MOVES=[["bayesian","Bayesian curl",["biceps (obie głowy)"],["ramienny","ramienno-promieniowy"]],["curl_incline","Uginanie hantli na ławce skośnej",["biceps – głowa długa"],["biceps – głowa krótka","ramienny","ramienno-promieniowy"]],["curl_narrow","Uginanie sztangi wąskim chwytem",["biceps – głowa długa"],["biceps – głowa krótka","ramienny","ramienno-promieniowy"]],["curl_wide","Uginanie sztangi szerokim chwytem",["biceps – głowa krótka"],["biceps – głowa długa","ramienny","ramienno-promieniowy"]],["hammer","Uginanie młotkowe",["ramienny","ramienno-promieniowy"],["biceps (obie głowy)"]],["hammer_cross","Uginanie młotkowe w poprzek ciała",["ramienny","ramienno-promieniowy"],["biceps (obie głowy)"]],["hammer_cable","Uginanie młotkowe na lince",["ramienny","ramienno-promieniowy"],["biceps (obie głowy)"]],["curl_reverse","Uginanie nachwytem (odwrotne)",["ramienno-promieniowy","ramienny"],["biceps (obie głowy)","prostowniki nadgarstka"]],["preacher","Uginanie na modlitewniku",["biceps – głowa krótka"],["biceps – głowa długa","ramienny","ramienno-promieniowy"]],["preacher_one","Uginanie na modlitewniku jednorącz",["biceps – głowa krótka"],["biceps – głowa długa","ramienny","ramienno-promieniowy"]],["spider","Spider curl",["biceps – głowa krótka"],["biceps – głowa długa","ramienny","ramienno-promieniowy"]],["double_biceps","Uginanie na wyciągu górnym (double biceps)",["biceps – głowa krótka"],["biceps – głowa długa","ramienny"]],["oh_rope","Prostowanie nad głową na lince",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa"]],["oh_one_db","Prostowanie jednorącz nad głową z hantlem",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa"]],["oh_one_cable","Prostowanie jednorącz nad głową na wyciągu",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa"]],["katana","Katana extension",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa"]],["oh_two_db","Prostowanie nad głową z hantlem",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa"]],["skull","Wyciskanie francuskie sztangą łamaną",["triceps (wszystkie głowy)"],[]],["pjr","PJR pullover",["triceps – głowa długa"],["triceps – głowa boczna i przyśrodkowa","najszerszy grzbietu"]],["pushdown","Prostowanie na wyciągu",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa"]],["pushdown_one","Prostowanie jednorącz na wyciągu",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa"]],["cross_ext","Prostowanie w poprzek ciała na wyciągu",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa"]],["jm_press","JM press",["triceps (wszystkie głowy)"],["przedni akton barku","środek klatki"]],["tate","Tate press",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa"]],["close_bench","Wyciskanie wąskim chwytem",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa","środek klatki","przedni akton barku"]],["kickback","Kickback tricepsa na wyciągu",["triceps (wszystkie głowy)"],[]],["wrist_curl","Uginanie nadgarstków",["zginacze nadgarstka"],[]],["wrist_ext","Odwrotne uginanie nadgarstków",["prostowniki nadgarstka"],["ramienno-promieniowy"]],["wrist_behind","Uginanie nadgarstków za plecami",["zginacze nadgarstka"],[]],["wrist_roller","Wrist roller (zwijanie linki)",["prostowniki nadgarstka"],["zginacze nadgarstka","ramienno-promieniowy","przedni akton barku"]],["supination","Supinacja z hantlem",["odwracacz"],["biceps (obie głowy)"]],["supination_cable","Supinacja na wyciągu",["odwracacz"],["biceps (obie głowy)"]],["bench_bar","Wyciskanie płaskie sztangą",["środek klatki"],["góra i dół klatki","przedni akton barku","triceps (wszystkie głowy)"]],["bench_db","Wyciskanie płaskie hantlami",["środek klatki"],["góra i dół klatki","przedni akton barku","triceps (wszystkie głowy)"]],["press_machine","Wyciskanie na maszynie siedząc",["środek klatki"],["góra i dół klatki","przedni akton barku","triceps (wszystkie głowy)"]],["incline_smith","Wyciskanie skośne na Smithie",["górna klatka"],["środek klatki","przedni akton barku","triceps (wszystkie głowy)"]],["incline_db","Wyciskanie skośne hantlami",["górna klatka"],["środek klatki","przedni akton barku","triceps (wszystkie głowy)"]],["incline_bar","Wyciskanie skośne sztangą",["górna klatka"],["środek klatki","przedni akton barku","triceps (wszystkie głowy)"]],["incline_machine","Wyciskanie skośne na maszynie",["górna klatka"],["środek klatki","przedni akton barku","triceps (wszystkie głowy)"]],["decline","Wyciskanie na ławce ze skosem ujemnym",["środek i dół klatki"],["przedni akton barku","triceps (wszystkie głowy)"]],["pec_deck","Pec deck",["środek klatki"],["górna klatka","przedni akton barku"]],["fly_seated","Rozpiętki na linkach siedząc",["środek klatki"],["górna klatka","przedni akton barku"]],["fly_mid","Rozpiętki na linkach",["środek klatki"],["górna klatka","przedni akton barku"]],["fly_low","Rozpiętki na linkach z dołu do góry",["górna klatka"],["środek klatki","przedni akton barku"]],["fly_high","Rozpiętki na linkach z góry do dołu",["środek i dół klatki"],["przedni akton barku"]],["pushup","Pompki",["środek klatki"],["góra i dół klatki","przedni akton barku","triceps (wszystkie głowy)","zębaty przedni"]],["pushup_deficit","Pompki z deficytem",["środek klatki"],["góra i dół klatki","przedni akton barku","triceps (wszystkie głowy)","zębaty przedni"]],["dips_chest","Dipy z pochyleniem tułowia",["środek i dół klatki"],["przedni akton barku","triceps (wszystkie głowy)"]],["dips","Dipy (pompki na poręczach)",["triceps – głowa boczna i przyśrodkowa"],["triceps – głowa długa","przedni akton barku","dolna klatka"]],["ohp","OHP (wyciskanie żołnierskie)",["przedni akton barku"],["boczny akton barku","triceps (wszystkie głowy)","górna klatka","kaptury (górny czworoboczny)"]],["press_db_seated","Wyciskanie hantli nad głowę siedząc",["przedni akton barku"],["boczny akton barku","triceps (wszystkie głowy)","kaptury (górny czworoboczny)"]],["shoulder_machine","Wyciskanie na maszynie barkowej",["przedni akton barku"],["boczny akton barku","triceps (wszystkie głowy)","kaptury (górny czworoboczny)"]],["front_raise","Unoszenie hantli przodem",["przedni akton barku"],["boczny akton barku","górna klatka"]],["lateral_db","Wznosy bokiem z hantlami",["boczny akton barku"],["przedni akton barku","nadgrzebieniowy","kaptury (górny czworoboczny)"]],["lateral_cable","Wznosy bokiem na lince",["boczny akton barku"],["przedni akton barku","nadgrzebieniowy","kaptury (górny czworoboczny)"]],["lateral_lean","Wznosy bokiem z odchyleniem (egipskie)",["boczny akton barku"],["przedni akton barku","nadgrzebieniowy","kaptury (górny czworoboczny)"]],["y_raise","Y-raise na wyciągu",["boczny akton barku"],["dolny czworoboczny","przedni akton barku","tylny akton barku"]],["lateral_machine","Wznosy bokiem na maszynie",["boczny akton barku"],["nadgrzebieniowy","kaptury (górny czworoboczny)"]],["lateral_incline","Wznosy bokiem w leżeniu na ławce skośnej",["boczny akton barku"],["nadgrzebieniowy","kaptury (górny czworoboczny)"]],["upright_row","Wiosłowanie wzdłuż tułowia szerokim chwytem",["boczny akton barku"],["kaptury (górny czworoboczny)","przedni akton barku","biceps (obie głowy)"]],["rear_cable","Odwrotne rozpiętki na linkach",["tylny akton barku"],["środkowy czworoboczny","równoległoboczne","rotatory barku","boczny akton barku"]],["rear_deck","Reverse pec deck",["tylny akton barku"],["środkowy czworoboczny","równoległoboczne","rotatory barku"]],["rear_db","Odwrotne rozpiętki z hantlami w opadzie",["tylny akton barku"],["środkowy czworoboczny","równoległoboczne","rotatory barku"]],["face_pull","Face pull",["tylny akton barku","rotatory barku"],["środkowy czworoboczny","dolny czworoboczny","równoległoboczne"]],["lat_wide","Lat pulldown szerokim chwytem",["najszerszy grzbietu"],["obły większy","biceps (obie głowy)","ramienny","dolny czworoboczny","równoległoboczne","tylny akton barku"]],["lat_close","Pulldown wąskim chwytem",["najszerszy grzbietu"],["obły większy","biceps (obie głowy)","ramienny","dolny czworoboczny","równoległoboczne"]],["lat_one","Pulldown jednorącz siedząc",["najszerszy grzbietu"],["obły większy","biceps (obie głowy)","ramienny","dolny czworoboczny","równoległoboczne"]],["lat_one_kneel","Pulldown jednorącz w klęku",["najszerszy grzbietu"],["obły większy","biceps (obie głowy)","ramienny","dolny czworoboczny","równoległoboczne"]],["pullup","Podciąganie nachwytem",["najszerszy grzbietu"],["obły większy","biceps (obie głowy)","ramienny","dolny czworoboczny","równoległoboczne","tylny akton barku"]],["row_db","Wiosłowanie jednorącz hantlem",["najszerszy grzbietu"],["obły większy","tylny akton barku","równoległoboczne","środkowy czworoboczny","biceps (obie głowy)","ramienny"]],["row_cable_one","Wiosłowanie jednorącz na wyciągu",["najszerszy grzbietu"],["obły większy","tylny akton barku","równoległoboczne","środkowy czworoboczny","biceps (obie głowy)","ramienny"]],["row_close","Wiosłowanie na wyciągu dolnym wąskim chwytem",["najszerszy grzbietu"],["równoległoboczne","środkowy czworoboczny","obły większy","tylny akton barku","biceps (obie głowy)","ramienny"]],["row_wide","Wiosłowanie szerokim chwytem na wyciągu siedząc",["równoległoboczne","środkowy czworoboczny","tylny akton barku"],["najszerszy grzbietu","obły większy","biceps (obie głowy)","ramienny"]],["straight_arm","Ściąganie drążka prostymi rękami",["najszerszy grzbietu","obły większy"],["triceps – głowa długa","tylny akton barku"]],["tbar","Wiosłowanie szerokim chwytem na T-barze",["równoległoboczne","środkowy czworoboczny"],["tylny akton barku","najszerszy grzbietu","obły większy","biceps (obie głowy)","ramienny"]],["bb_row","Wiosłowanie sztangą w opadzie",["równoległoboczne","środkowy czworoboczny","najszerszy grzbietu"],["tylny akton barku","obły większy","biceps (obie głowy)","ramienny","prostownik grzbietu"]],["pendlay","Wiosłowanie Pendlay",["równoległoboczne","środkowy czworoboczny","najszerszy grzbietu"],["tylny akton barku","obły większy","biceps (obie głowy)","ramienny","prostownik grzbietu"]],["meadows","Meadows row",["najszerszy grzbietu","równoległoboczne","środkowy czworoboczny"],["tylny akton barku","obły większy","biceps (obie głowy)","ramienny"]],["row_machine","Wiosłowanie na maszynie z podparciem klatki",["równoległoboczne","środkowy czworoboczny"],["najszerszy grzbietu","tylny akton barku","obły większy","biceps (obie głowy)","ramienny"]],["row_db_incline","Wiosłowanie hantlami w podporze na ławce skośnej",["równoległoboczne","środkowy czworoboczny"],["najszerszy grzbietu","tylny akton barku","obły większy","biceps (obie głowy)","ramienny"]],["shrug_db","Szrugsy z hantlami",["kaptury (górny czworoboczny)"],["dźwigacz łopatki","środkowy czworoboczny"]],["shrug_cable","Szrugsy na wyciągu",["kaptury (górny czworoboczny)"],["dźwigacz łopatki","środkowy czworoboczny"]],["shrug_bar","Szrugsy ze sztangą",["kaptury (górny czworoboczny)"],["dźwigacz łopatki","środkowy czworoboczny"]],["kelso","Kelso shrugs",["środkowy czworoboczny","równoległoboczne"],["dolny czworoboczny","tylny akton barku"]],["roman","Ławka rzymska (hiperekstensja)",["prostownik grzbietu"],["pośladek wielki","tył uda (dwugłowy)"]],["roman_ham","Ławka rzymska — dwugłowy",["tył uda (dwugłowy)"],["pośladek wielki","prostownik grzbietu"]],["roman_glute","Hiperekstensja 45° na pośladki",["pośladek wielki"],["tył uda (dwugłowy)"]],["rdl","Martwy ciąg rumuński",["tył uda (dwugłowy)","pośladek wielki"],["prostownik grzbietu","przywodziciel wielki"]],["rdl_back","Martwy ciąg rumuński — dolne plecy",["prostownik grzbietu"],["tył uda (dwugłowy)","pośladek wielki","przywodziciel wielki","najszerszy grzbietu"]],["rdl_b","Martwy ciąg rumuński B-stance",["tył uda (dwugłowy)","pośladek wielki"],["przywodziciel wielki","prostownik grzbietu"]],["good_morning","Good morning",["prostownik grzbietu","tył uda (dwugłowy)"],["pośladek wielki","przywodziciel wielki"]],["leg_ext","Prostowanie nóg",["czworogłowy uda"],[]],["leg_curl_seated","Uginanie nóg siedząc",["tył uda (dwugłowy)"],["brzuchaty łydki"]],["leg_curl_lying","Uginanie nóg leżąc",["tył uda (dwugłowy)"],["brzuchaty łydki"]],["hack","Hack squat",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki"]],["pendulum","Pendulum squat",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki"]],["leg_press","Suwnica (wypychanie nóg)",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki"]],["squat","Przysiad ze sztangą",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki","prostownik grzbietu"]],["squat_smith","Przysiad na Smithie",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki"]],["bulgarian","Bułgarski przysiad",["czworogłowy uda","pośladek wielki"],["przywodziciel wielki","pośladek średni i mały"]],["bulgarian_glute","Bułgarski przysiad z pochyleniem",["pośladek wielki"],["czworogłowy uda","tył uda (dwugłowy)","przywodziciel wielki","pośladek średni i mały"]],["atg","ATG split squat",["czworogłowy uda"],["pośladek wielki","przywodziciel wielki","zginacze biodra"]],["lunge","Wykroki chodzone",["pośladek wielki","czworogłowy uda"],["tył uda (dwugłowy)","przywodziciel wielki","pośladek średni i mały"]],["sissy","Sissy squat",["czworogłowy uda"],[]],["reverse_nordic","Reverse nordic",["czworogłowy uda"],[]],["nordic","Nordic curl",["tył uda (dwugłowy)"],["brzuchaty łydki","pośladek wielki"]],["adductor","Przywodzenie na maszynie",["przywodziciele"],[]],["abductor","Odwodzenie na maszynie",["pośladek średni i mały"],["pośladek wielki","napinacz powięzi szerokiej"]],["sumo","Przysiad sumo z hantlem",["przywodziciele"],["pośladek wielki","czworogłowy uda"]],["copenhagen","Copenhagen plank",["przywodziciele"],["skośne brzucha","pośladek średni i mały"]],["hip_thrust","Hip thrust",["pośladek wielki"],["tył uda (dwugłowy)","przywodziciel wielki","czworogłowy uda"]],["hip_thrust_machine","Hip thrust na maszynie",["pośladek wielki"],["tył uda (dwugłowy)","przywodziciel wielki","czworogłowy uda"]],["kickback_leg","Kickback nogą na wyciągu",["pośladek wielki"],["tył uda (dwugłowy)","pośladek średni i mały"]],["abd_cable","Odwodzenie na wyciągu",["pośladek średni i mały"],["napinacz powięzi szerokiej","pośladek wielki"]],["abd_side","Odwodzenie nogi w leżeniu bokiem",["pośladek średni i mały"],["napinacz powięzi szerokiej","pośladek wielki"]],["calf_stand","Wspięcia na palce stojąc",["brzuchaty łydki"],["płaszczkowaty"]],["calf_single","Wspięcia na palce jednonóż",["brzuchaty łydki"],["płaszczkowaty"]],["calf_seated","Wspięcia na palce siedząc",["płaszczkowaty"],["brzuchaty łydki"]],["calf_press","Wspięcia na suwnicy",["brzuchaty łydki"],["płaszczkowaty"]],["tibialis","Unoszenie palców (tibialis raise)",["piszczelowy przedni"],["prostowniki palców stopy"]],["crunch_cable","Spięcia brzucha na wyciągu",["prosty brzucha"],["skośne brzucha"]],["leg_raise","Unoszenie nóg w zwisie",["prosty brzucha"],["zginacze biodra","skośne brzucha"]],["crunch_machine","Spięcia na maszynie",["prosty brzucha"],["skośne brzucha"]],["ab_wheel","Kółko do brzucha",["prosty brzucha"],["skośne brzucha","najszerszy grzbietu","zębaty przedni"]],["dead_bug","Dead bug",["prosty brzucha"],["poprzeczny brzucha","skośne brzucha","zginacze biodra"]],["pallof","Pallof press",["skośne brzucha","poprzeczny brzucha"],["prosty brzucha"]],["side_bend","Skłony boczne z hantlem",["skośne brzucha","czworoboczny lędźwi"],["prostownik grzbietu"]],["woodchop","Woodchopper na wyciągu",["skośne brzucha"],["poprzeczny brzucha","prosty brzucha","najszerszy grzbietu"]]]; // [id, name, working muscles, helpers]
+const MIX={},MNAME={};MOVES.forEach((m,i)=>{MIX[m[0]]=i;MNAME[norm(m[1])]??=m[0]});
+document.documentElement.style.setProperty('--thumbs',`url("${D3.thumbs[0]}")`);
+/* the same name under two muscles: another muscle leads */
+const VARIANT={'ławka rzymska (hiperekstensja)|ham':'roman_ham','martwy ciąg rumuński|back-low':'rdl_back'};
+const ALIAS={'lat pulldown':['lat_wide'],'ohp':['ohp'],'odwodzenie / hip thrust':['abductor','hip_thrust'],'pendulum squat (albo suwnica)':['pendulum','leg_press'],
+ 'prostowanie na wyciągu / jm press':['pushdown','jm_press'],'prostowanie nad głową':['oh_rope'],'spięcia brzucha':['crunch_cable'],
+ 'supinacja z hantlem / na wyciągu':['supination','supination_cable'],'szrugsy (wyciąg albo hantle)':['shrug_cable','shrug_db'],
+ 'uginanie młotkowe / odwrotne (górna połowa)':['hammer','curl_reverse'],'wiosłowanie szerokim chwytem':['row_wide'],'ławka rzymska':['roman']};
+const words=s=>[...new Set(fold(s).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(albo|oraz|the|with|form)$/.test(w)).map(w=>w.slice(0,5)))];
+const LWORDS=ALLX.map(x=>[x,words(x.n),words(x.en)]);
+const mcache=new Map();
+/* -> {ids, kind}: 'same' this very exercise, 'like' a similar one, 'part' an example for the muscle, '' nothing known */
+function moveOf(name,t){
+  const n=norm(name),key=n+'|'+(t||'');let r=mcache.get(key);if(r)return r;
+  const v=VARIANT[key]||MNAME[n];
+  if(v)r={ids:[v],kind:'same'};
+  else if(ALIAS[n])r={ids:ALIAS[n],kind:'same'};
+  else{
+    let best=null,top=0;const w=words(name);
+    if(w.length)for(const[x,a,b]of LWORDS){if(t&&G[t]&&x.g!==t)continue;for(const c of[a,b]){const k=w.filter(z=>c.includes(z)).length,sc=2*k/(w.length+c.length);if(sc>top){top=sc;best=x}}}
+    const g=t&&G[t];
+    if(best&&top>=(g?.45:.6))r={ids:[VARIANT[norm(best.n)+'|'+best.g]||MNAME[norm(best.n)]],kind:'like'};
+    else if(g)r={ids:[VARIANT[norm(g.xs[0].n)+'|'+t]||MNAME[norm(g.xs[0].n)]],kind:'part'};
+    else r={ids:[],kind:''};
+  }
+  mcache.set(key,r);return r;
+}
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 7.2v9.6l7.7-4.8z"/></svg>';
+const DB='<svg class="db" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>';
+const spot=id=>{const i=MIX[id],R=Math.ceil(MOVES.length/12);return `<i style="background-position:${+(i%12/11*100).toFixed(3)}% ${+(Math.floor(i/12)/(R-1)*100).toFixed(3)}%"></i>`};
+const pic=(name,t)=>{const m=moveOf(name,t),id=m.ids[0];return `<button class="pic${id?'':' none'}" data-act="m3" data-n="${esc(name)}" data-t="${esc(t||'')}" aria-label="Animacja 3D: ${esc(name)}">${id?spot(id)+PLAY:DB}</button>`};
 
 /* ---------- state ---------- */
 const S={};COLS.forEach(c=>S[c]={});
@@ -769,8 +869,8 @@ function exCard(e,i,date){
   const it=e.it,sets=it?.sets?.length?it.sets:defSets(e),need=range(e.sets).min,dn=sets.filter(x=>x.d).length;
   const fin=sets.length>0&&sets.every(x=>x.d);
   const closed=ui.open[e.k]===undefined?fin:!ui.open[e.k];
-  const sub=closed?(fin?esc(fmtSets(sets.filter(x=>x.d)))||'zrobione':`${dn} z ${need} ${pl(need,'serii','serii','serii')}`):esc(e.muscle||'')+` · przerwa ${fmtT(e.rest)}`;
-  const head=`<button class="exh" data-act="toggle" aria-expanded="${!closed}"><span class="n">${fin?'✓':i+1}</span><span class="t"><b>${esc(e.name||'Bez nazwy')}</b><small>${sub}</small></span><span class="tg">${esc(e.sets)} × ${esc(e.reps)}</span></button>`;
+  const sub=closed?(fin?esc(fmtSets(sets.filter(x=>x.d)))||'zrobione':`${dn} z ${need} ${pl(need,'serii','serii','serii')}`):(e.muscle?esc(e.muscle)+' · ':'')+`przerwa ${fmtT(e.rest)}`;
+  const head=`<div class="exw"><span class="n">${fin?'✓':i+1}</span>${pic(e.name,tgt(e))}<button class="exh" data-act="toggle" aria-expanded="${!closed}"><span class="t"><b>${esc(e.name||'Bez nazwy')}</b><small>${sub}</small></span><span class="tg">${esc(e.sets)} × ${esc(e.reps)}</span></button></div>`;
   if(closed)return `<article class="ex${fin?' done':''}" data-k="${esc(e.k)}">${head}</article>`;
   const last=lastFor(e.name,date),showNote=ui.note[e.k]||it?.note;
   return `<article class="ex" data-k="${esc(e.k)}">${head}<div class="exb">
@@ -868,7 +968,7 @@ function triInfo(){
    </dl>
    <p class="rule">Na każdym treningu tricepsa: <b>1 ćwiczenie nad głową + 1 ciężkie z ramieniem przy tułowiu</b>. Np. prostowanie jednorącz nad głową + JM press to cały triceps.</p>
    <p class="mute sm">W badaniu Maeo i in. (2023) prostowanie nad głową dało ok. 1,5 raza większy przyrost głowy długiej niż to samo ćwiczenie z ramieniem przy tułowiu.</p>
-   ${mine.length?`<h4>W Twoim planie</h4>${mine.map(m=>`<div class="mrow"><span><b>${esc(m.e.name)}</b><small>${esc(m.d.name)}</small></span>${headsHTML(m.h)}</div>`).join('')}`:''}
+   ${mine.length?`<h4>W Twoim planie</h4>${mine.map(m=>`<div class="mrow">${pic(m.e.name,tgt(m.e))}<span><b>${esc(m.e.name)}</b><small>${esc(m.d.name)}</small></span>${headsHTML(m.h)}</div>`).join('')}`:''}
    <p class="mute sm">Kwadraciki przy ćwiczeniach: jak mocno pracuje dana głowa (w przybliżeniu).</p>
   </div>`;
 }
@@ -879,7 +979,7 @@ function partInfo(p){
 }
 function libItem(x,g){
   const ip=inPlan(x.n);
-  return `<div class="lx"><div class="lxm"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small>${headsHTML(x.hd)}${vidLinks(x.n)}</div><button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div>`;
+  return `<div class="lx">${pic(x.n,g.id)}<div class="lxm"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}${ip.length?` · <span class="inp">w planie: ${esc(ip.join(', '))}</span>`:''}</small>${headsHTML(x.hd)}<div class="lxf">${vidLinks(x.n)}<button class="mini" data-act="toplan" data-n="${esc(x.n)}" data-t="${g.id}" aria-label="Dodaj ${esc(x.n)} do planu">+ Plan</button></div></div></div>`;
 }
 function vLibList(){
   const rs=libMatch(ui.libq,ui.libp),wide=!!ui.libq||ui.libp==='TT';
@@ -910,7 +1010,7 @@ function vPlan(){
       <div class="fl"><span id="sw-l">Kolor talerza</span><div class="sw" role="group" aria-labelledby="sw-l">${COLORS.map(c=>`<button class="swatch c-${c}" data-act="color" data-c="${c}" aria-pressed="${col(d)===c}" aria-label="${CNAME[c]}"></button>`).join('')}</div></div>
       <label class="fl"><span>Opis dnia</span><input id="pd-note" data-pf="note" autocomplete="off" placeholder="np. zacznij od barków" value="${esc(d.note||'')}"></label>
       <div><button class="b danger" data-act="delday">Usuń dzień „${esc(d.name)}”</button></div></div>`:''}
-    ${xs.map((x,i)=>{const on=ui.pedit===x.id,tg=tgt(x);return `<div class="pr${on?' on':''}" data-ex="${esc(x.id)}"><button class="prh" data-act="pedit" aria-expanded="${on}"><span class="n">${i+1}</span><span><b>${esc(x.name||'Bez nazwy')}</b><small>${esc(x.sets)} × ${esc(x.reps)} · przerwa ${fmtT(+x.rest||90)}${x.muscle||tg?' · '+esc(x.muscle||headOf(tg)):''}</small></span><span class="chev">›</span></button>
+    ${xs.map((x,i)=>{const on=ui.pedit===x.id,tg=tgt(x);return `<div class="pr${on?' on':''}" data-ex="${esc(x.id)}"><div class="prw"><span class="n">${i+1}</span>${pic(x.name,tg)}<button class="prh" data-act="pedit" aria-expanded="${on}"><span><b>${esc(x.name||'Bez nazwy')}</b><small>${esc(x.sets)} × ${esc(x.reps)} · przerwa ${fmtT(+x.rest||90)}${x.muscle||tg?' · '+esc(x.muscle||headOf(tg)):''}</small></span><span class="chev">›</span></button></div>
       ${on?`<div class="pf"><label class="fl full"><span>Nazwa</span><input id="en-${esc(x.id)}" data-ef="name" list="exnames" autocomplete="off" value="${esc(x.name)}"></label>
       <label class="fl"><span>Serie</span><input id="es-${esc(x.id)}" data-ef="sets" autocomplete="off" value="${esc(x.sets)}"></label>
       <label class="fl"><span>Powt.</span><input id="er-${esc(x.id)}" data-ef="reps" autocomplete="off" value="${esc(x.reps)}"></label>
@@ -940,12 +1040,13 @@ function vPlan(){
     <div class="fl"><span>&nbsp;</span><button class="b" data-act="newblock">Nowy blok od teraz</button></div></div></div>
   <div class="card sec"><h2>Kopia zapasowa</h2><p class="mute">Wszystko jest zapisane tylko w tym telefonie. Co jakiś czas zrób kopię i trzymaj ją np. na Dysku Google.</p>
     <div class="row" style="margin-top:12px"><button class="b pri" data-act="exp">Zapisz kopię</button><button class="b" data-act="imp">Wczytaj kopię</button><button class="b" data-act="copyplan">Kopiuj plan do Excela</button></div>
-    <p class="hint"><button class="lnk" data-act="resetplan">Przywróć oryginalny plan z arkusza</button> — treningi i waga zostają.</p></div>`;
+    <p class="hint"><button class="lnk" data-act="resetplan">Przywróć oryginalny plan z arkusza</button> — treningi i waga zostają.</p></div>
+  <p class="cred">Model anatomiczny 3D: human-muscle-rig © 2026 Robin Neubauer, licencja <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Adapted from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Animacje ćwiczeń są poglądowe.</p>`;
 }
 
 /* ---------- sheet (exercise picker) ---------- */
 function openSheet(o){ui.sheet={q:'',perm:false,...o};document.body.classList.add('lock');$('#sheet').hidden=false;drawSheet();$('.shp').focus()}
-function closeSheet(){ui.sheet=null;$('#sheet').hidden=true;document.body.classList.remove('lock')}
+function closeSheet(){ui.sheet=null;$('#sheet').hidden=true;if(!P3.open)document.body.classList.remove('lock')}
 function drawSheet(){
   const s=ui.sheet;if(!s)return;
   const T={swap:'Zamień ćwiczenie',extra:'Dodaj ćwiczenie do treningu',plan:'Dodaj ćwiczenie do planu',pswap:'Zamień ćwiczenie w planie',toplan:'Dodaj do którego dnia?'};
@@ -966,7 +1067,7 @@ function drawSheetList(){
   let rs=libMatch(s.q,s.part);
   if(!s.q&&s.t)rs.sort((a,b)=>(b.g.id===s.t)-(a.g.id===s.t));
   const own=s.q.trim()&&!ALLX.some(x=>norm(x.n)===norm(s.q))?`<button class="opt" data-act="pickown"><b>+ Własne: „${esc(s.q.trim())}”</b><small>Dodaj z tą nazwą</small></button>`:'';
-  $('#shl').innerHTML=own+rs.map(({g,xs})=>`<h3>${esc(g.h)}${s.q||s.part==='TT'?' · '+esc(g.p):''}${g.id===s.t&&!s.q?' (ten sam mięsień)':''}</h3>${xs.map(x=>`<button class="opt${norm(x.n)===norm(s.from)?' cur':''}" data-act="lpick" data-n="${esc(x.n)}" data-t="${g.id}"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}</small>${headsHTML(x.hd)}${inPlan(x.n).length?'<i>w planie</i>':''}</button>`).join('')}`).join('')+(s.mode==='plan'?'<button class="opt" data-act="pickblank"><b>Puste ćwiczenie</b><small>Wpiszę wszystko sam</small></button>':'');
+  $('#shl').innerHTML=own+rs.map(({g,xs})=>`<h3>${esc(g.h)}${s.q||s.part==='TT'?' · '+esc(g.p):''}${g.id===s.t&&!s.q?' (ten sam mięsień)':''}</h3>${xs.map(x=>`<div class="optw">${pic(x.n,g.id)}<button class="opt${norm(x.n)===norm(s.from)?' cur':''}" data-act="lpick" data-n="${esc(x.n)}" data-t="${g.id}"><b>${esc(x.n)}${x.tt?' <em class="tt">TikTok</em>':''}</b><small>${esc(x.eq)} · ${esc(x.tip)}</small>${headsHTML(x.hd)}${inPlan(x.n).length?'<i>w planie</i>':''}</button></div>`).join('')}`).join('')+(s.mode==='plan'?'<button class="opt" data-act="pickblank"><b>Puste ćwiczenie</b><small>Wpiszę wszystko sam</small></button>':'');
 }
 function applyPick(name,t){
   const s=ui.sheet,x=ALLX.find(z=>norm(z.n)===norm(name)),rest=x?restFor(x):90;
@@ -989,6 +1090,120 @@ function applyPick(name,t){
     const ex=S.exercises[s.k];if(ex)save('exercises',ex.id,{...ex,name,target:t||ex.target||'',muscle:headOf(t)||ex.muscle,rest:x?rest:ex.rest});
   }
   closeSheet();render(true);
+}
+
+/* ---------- 3D player ---------- */
+const P3={open:false,id:'',ids:[],name:'',t:0,play:true,slow:false,view:'a',intro:false,to:null,fig:null,boot:null,buf:null,raf:0,last:0,dirty:true,ratio:Math.min(devicePixelRatio||1,2),slowN:0,back:null};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const TEMPO=[1.1,.35,1.6,.25],ease=x=>x*x*(3-2*x);
+async function grab(url,on){
+  const r=await fetch(url);if(!r.ok)throw new Error('net');
+  if(!r.body?.getReader){const b=await r.arrayBuffer();on(b.byteLength);return b}
+  const rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;on(value.length)}
+  const out=new Uint8Array(n);let o=0;for(const x of parts){out.set(x,o);o+=x.length}return out.buffer;
+}
+function files3d(){ // code, movements and model: fetched once, then kept by the service worker
+  if(P3.buf)return P3.buf;
+  const total=D3.js[1]+D3.data[1]+D3.model[1];let got=0;
+  const on=n=>{got+=n;const pc=Math.min(99,Math.round(got/total*100)),b=$('#m3bar');if(b){b.style.width=pc+'%';$('#m3pc').textContent=pc+'%'}};
+  const code=window.View3D?Promise.resolve(on(D3.js[1])):new Promise((ok,no)=>{const s=document.createElement('script');s.src=D3.js[0];s.onload=()=>{on(D3.js[1]);ok()};s.onerror=()=>{s.remove();no(new Error('net'))};document.head.append(s)});
+  P3.buf=Promise.all([grab(D3.data[0],on).then(b=>JSON.parse(new TextDecoder().decode(b))),grab(D3.model[0],on),code]);
+  P3.buf.catch(()=>{P3.buf=null});
+  return P3.buf;
+}
+function boot3d(){
+  if(P3.boot)return;
+  $('#m3s').classList.remove('on','err');
+  $('#m3l').innerHTML='Wczytuję model 3D <span id="m3pc"></span><div class="pgb"><i id="m3bar" style="width:0"></i></div>';
+  const me=P3.boot=(async()=>{
+    const[data,model]=await files3d();
+    $('#m3s canvas')?.remove();
+    const c=document.createElement('canvas');c.setAttribute('role','img');$('#m3s').prepend(c);hands(c);
+    const fig=await window.View3D.Figure.load(c,model,data);
+    // the phone may take the graphics memory back while the app is in the background: start afresh then
+    c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(P3.fig!==fig)return;P3.fig=P3.boot=null;$('#m3s').classList.remove('on');if(P3.open&&!document.hidden)boot3d()});
+    P3.fig=fig;if(P3.open)play3d();
+  })();
+  me.catch(err=>{
+    if(P3.boot!==me)return;P3.boot=null;$('#m3s').classList.add('err');
+    const net=err?.message==='net'||err instanceof TypeError||!navigator.onLine;
+    $('#m3l').innerHTML=(net?'Nie udało się pobrać animacji. Potrzebny jest internet, ale tylko za pierwszym razem.':'Nie udało się uruchomić animacji 3D na tym telefonie.')+'<br><button class="b" data-act="m3retry">Spróbuj ponownie</button>';
+  });
+}
+function play3d(){ // the chosen movement on the stage
+  const f=P3.fig;if(!f||!P3.id)return;
+  f.show(P3.id);P3.home=[f.az,f.el];P3.to=null;
+  // one repetition in full, then the camera moves up to the muscle
+  P3.intro=!calm.matches;f.focus=calm.matches?1:0;P3.view=calm.matches?'m':'a';P3.last=0;P3.slowN=0;
+  P3.t=calm.matches?TEMPO[0]:0;size3d();
+  f.renderer.domElement.setAttribute('aria-label','Animacja 3D: '+MOVES[MIX[P3.id]][1]);
+  $('#m3s').classList.add('on');knobs();
+  if(!P3.raf)P3.raf=requestAnimationFrame(tick3d);
+}
+function size3d(){const f=P3.fig,s=$('#m3s'),w=s.clientWidth,h=s.clientHeight;if(f&&w&&h){f.resize(w,h,P3.ratio);P3.dirty=true}}
+new ResizeObserver(size3d).observe($('#m3s'));
+function tick3d(now){
+  if(!P3.open||!P3.fig){P3.raf=0;return}
+  P3.raf=requestAnimationFrame(tick3d);
+  const raw=P3.last?now-P3.last:16,dt=Math.min(.05,raw/1000);P3.last=now;
+  const f=P3.fig,m=f.move;
+  if(P3.play)P3.t+=dt*(P3.slow?.45:1);else if(!P3.dirty&&!P3.to)return;
+  // older phones: fewer pixels rather than a jerky picture
+  if(raw>34&&raw<400)P3.slowN++;else if(P3.slowN>0)P3.slowN-=.5;
+  if(P3.slowN>24&&P3.ratio>1){P3.ratio=Math.max(1,P3.ratio-.5);P3.slowN=0;size3d()}
+  if(P3.to){const k=1-Math.exp(-dt*5),d=((P3.to[0]-f.az+540)%360+360)%360-180,e=P3.to[1]-f.el,z=1-f.zoom,c=P3.to[2]-f.focus;f.az+=d*k;f.el+=e*k;f.zoom+=z*k;f.focus+=c*k;if(Math.abs(d)+Math.abs(e)<.2&&Math.abs(z)+Math.abs(c)<.01){[f.az,f.el,f.focus]=P3.to;f.zoom=1;P3.to=null}}
+  if(P3.intro&&P3.t>(m.loop?3:2.9)){view3d('m')}
+  let x,w;
+  if(m.loop){x=P3.t/3%1;w=.8+.2*Math.sin(P3.t*4)}
+  else{const T=m.tempo||TEMPO,all=T[0]+T[1]+T[2]+T[3];let s=P3.t%all;
+    x=s<T[0]?ease(s/T[0]):(s-=T[0])<T[1]?1:(s-=T[1])<T[2]?1-ease(s/T[2]):0;w=x}
+  f.pose(x);f.paint(w);f.frame();f.render();P3.dirty=false;
+}
+function hands(c){ // one finger turns, two fingers zoom, double tap brings the view back
+  const pts=new Map();let gap=0,tap=0,moved=0;
+  c.addEventListener('pointerdown',e=>{c.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0;moved=0;P3.to=null;P3.intro=false});
+  c.addEventListener('pointermove',e=>{
+    const p=pts.get(e.pointerId),f=P3.fig;if(!p||!f)return;
+    const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+    if(pts.size===1){f.az-=dx*.45;f.el=Math.max(Math.min(-8,P3.home[1]),Math.min(80,f.el+dy*.3));if(moved>6&&P3.view){P3.view='';knobs()}}
+    else{const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)f.zoom=Math.max(.7,Math.min(3.5,f.zoom*g/gap));gap=g}
+    P3.dirty=true;
+  });
+  const up=e=>{if(!pts.delete(e.pointerId))return;gap=0;if(e.type==='pointerup'&&!pts.size&&moved<8){const n=Date.now();if(n-tap<320){view3d('a');tap=0}else tap=n}};
+  ['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,up));
+  c.addEventListener('wheel',e=>{e.preventDefault();const f=P3.fig;if(f){f.zoom=Math.max(.7,Math.min(3.5,f.zoom*Math.exp(-e.deltaY*.0015)));P3.dirty=true}},{passive:false});
+}
+function view3d(v){if(!P3.fig||!P3.home)return;const[a,e]=P3.home;P3.intro=false;P3.view=v;P3.to=v==='m'||v==='a'?[a,e,v==='m'?1:0]:[v==='f'?0:v==='b'?180:a>0?90:-90,Math.min(14,Math.max(4,e)),0];if(calm.matches){[P3.fig.az,P3.fig.el,P3.fig.focus]=P3.to;P3.fig.zoom=1;P3.to=null;P3.dirty=true}knobs()}
+function knobs(){
+  $('#m3play').innerHTML=P3.play?'<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  $('#m3play').setAttribute('aria-label',P3.play?'Zatrzymaj':'Odtwórz');
+  $('#m3slow').setAttribute('aria-pressed',P3.slow);
+  document.querySelectorAll('#m3v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P3.view));
+}
+function info3d(){
+  const m=MOVES[MIX[P3.id]],x=libX(P3.kind==='same'&&P3.ids.length<2?P3.name:m[1])||libX(m[1]);
+  $('#m3o').innerHTML=(P3.kind==='like'?`<p class="note">Najbliższe ćwiczenie w atlasie: <b>${esc(m[1])}</b></p>`:P3.kind==='part'?`<p class="note">Nie znam tego ćwiczenia. Przykład na tę partię: <b>${esc(m[1])}</b></p>`:'')
+    +(P3.ids.length>1?`<div class="seg" role="group" aria-label="Ćwiczenie">${P3.ids.map(i=>`<button data-act="m3pick" data-id="${i}" aria-pressed="${i===P3.id}">${esc(MOVES[MIX[i]][1])}</button>`).join('')}</div>`:'');
+  $('#m3bg').innerHTML=`<span class="pic">${spot(P3.id)}</span>`;
+  $('#m3i').innerHTML=`<div class="mus"><p><i></i><small>Pracuje najmocniej</small><b>${esc(m[2].join(', '))}</b></p>${m[3].length?`<p class="h"><i></i><small>Pomaga</small><b>${esc(m[3].join(', '))}</b></p>`:''}</div>
+   <div class="m3x">${x?`${esc(x.tip)}${headsHTML(x.hd)}`:''}${vidLinks(P3.ids.length>1?m[1]:P3.name,'Filmiki:')}</div>`;
+}
+function open3d(name,t){
+  const m=moveOf(name,t);P3.back=document.activeElement;
+  Object.assign(P3,{open:true,name,kind:m.kind,ids:m.ids,id:m.ids[0]||'',play:!calm.matches,slow:false,view:'a'});
+  $('#m3t').textContent=name||'Ćwiczenie';$('#m3').hidden=false;document.body.classList.add('lock');$('#m3b').scrollTop=0;
+  $('#m3s').hidden=$('#m3v').hidden=$('#m3v').nextElementSibling.hidden=!P3.id;
+  if(P3.id){info3d();if(P3.fig)play3d();else boot3d()}
+  else{$('#m3o').innerHTML=`<label class="fl"><span>Nie znam tego ćwiczenia. Wybierz, co nim ćwiczysz, a pokażę animację:</span><select id="m3g">${groupOpts('')}</select></label>`;$('#m3i').innerHTML=name?vidLinks(name,'Filmiki:'):''}
+  $('#m3 .shp').focus({preventScroll:true});
+}
+function close3d(){P3.open=false;$('#m3').hidden=true;if(!ui.sheet)document.body.classList.remove('lock');if(P3.back?.isConnected)P3.back.focus({preventScroll:true})}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&P3.open&&P3.id){P3.last=0;P3.dirty=true;if(!P3.fig)boot3d()}});
+/* fetch the model quietly ahead of time, so that it also works in a gym without signal */
+async function ahead3d(){
+  if(!('caches' in window)||navigator.connection?.saveData||!navigator.onLine)return;
+  try{const c=await caches.open('pplul-3d');for(const k of['js','data','model']){const u=D3[k][0];if(!await c.match(u)){const r=await fetch(u);if(r.ok)await c.put(u,r)}}}catch(e){}
 }
 
 /* ---------- render ---------- */
@@ -1117,6 +1332,14 @@ const A={
   libp:b=>{ui.libp=b.dataset.p;ui.libq='';render(true)},
   toplan:b=>openSheet({mode:'toplan',name:b.dataset.n,t:b.dataset.t}),
   todays:b=>{ui.sheet.dayId=b.dataset.id;applyPick(ui.sheet.name,ui.sheet.t)},
+  // 3D
+  m3:b=>open3d(b.dataset.n,b.dataset.t),
+  m3close:()=>close3d(),
+  m3retry:()=>boot3d(),
+  m3pick:b=>{P3.id=b.dataset.id;info3d();if(P3.fig)play3d()},
+  m3play:()=>{P3.play=!P3.play;knobs()},
+  m3slow:()=>{P3.slow=!P3.slow;if(P3.slow)P3.play=true;knobs()},
+  m3view:b=>view3d(b.dataset.v),
   // sheet
   shclose:()=>closeSheet(),
   shp:b=>{ui.sheet.part=b.dataset.p;ui.sheet.q='';drawSheet()},
@@ -1157,7 +1380,13 @@ const A={
     toast('Przywrócono plan z arkusza.',()=>{PLAN_COLS.forEach(c=>S[c]=prev[c]);persistNow()});render(true)},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&A[b.dataset.act])A[b.dataset.act](b,e)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.sheet)closeSheet()});
+$('#m3').addEventListener('change',e=>{ // the muscle of an exercise the atlas does not know: remembered for next time
+  const t=e.target.value;if(e.target.id!=='m3g'||!G[t])return;const n=norm(P3.name),day=curDay();
+  Object.values(S.exercises).forEach(x=>{if(norm(x.name)===n&&!x.target)save('exercises',x.id,{...x,target:t,muscle:x.muscle||headOf(t)})});
+  if(day)entries(ui.date,day).forEach(z=>{if((z.extra||z.orig)&&norm(z.name)===n&&!z.target)editItem(ui.date,day,z,it=>{it.target=t;it.muscle=it.muscle||headOf(t)})});
+  render(true);open3d(P3.name,t);
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(P3.open)close3d();else if(ui.sheet)closeSheet()});
 app.addEventListener('submit',e=>{
   if(e.target.id!=='bwf')return;e.preventDefault();
   const d=$('#bw-d').value||today(),kg=num($('#bw-kg').value);
@@ -1221,7 +1450,7 @@ if(!load()){seedPlan();persistNow()}
 migrate();
 try{navigator.storage?.persist?.()}catch(e){}
 render(true);
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.ready.then(()=>setTimeout(ahead3d,5000))}
 }
 </script>
 </body>

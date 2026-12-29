@@ -1,0 +1,821 @@
+[
+ {
+  "path": "days/push",
+  "data": {
+   "id": "push",
+   "name": "Push",
+   "weekday": 6,
+   "color": "red",
+   "order": 0,
+   "note": ""
+  }
+ },
+ {
+  "path": "days/pull",
+  "data": {
+   "id": "pull",
+   "name": "Pull",
+   "weekday": 0,
+   "color": "blue",
+   "order": 1,
+   "note": ""
+  }
+ },
+ {
+  "path": "days/legs",
+  "data": {
+   "id": "legs",
+   "name": "Legs",
+   "weekday": 1,
+   "color": "yellow",
+   "order": 2,
+   "note": ""
+  }
+ },
+ {
+  "path": "days/upper",
+  "data": {
+   "id": "upper",
+   "name": "Upper",
+   "weekday": 2,
+   "color": "green",
+   "order": 3,
+   "note": ""
+  }
+ },
+ {
+  "path": "days/lower",
+  "data": {
+   "id": "lower",
+   "name": "Lower",
+   "weekday": 4,
+   "color": "black",
+   "order": 4,
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-1",
+  "data": {
+   "id": "push-1",
+   "dayId": "push",
+   "order": 0,
+   "name": "Pec deck",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Środek klatki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-2",
+  "data": {
+   "id": "push-2",
+   "dayId": "push",
+   "order": 10,
+   "name": "Wyciskanie skośne na Smithie",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Górna klatka",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-3",
+  "data": {
+   "id": "push-3",
+   "dayId": "push",
+   "order": 20,
+   "name": "Wznosy bokiem na lince",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Boczny akton barku",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-4",
+  "data": {
+   "id": "push-4",
+   "dayId": "push",
+   "order": 30,
+   "name": "OHP",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Przedni akton barku",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-5",
+  "data": {
+   "id": "push-5",
+   "dayId": "push",
+   "order": 40,
+   "name": "Prostowanie nad głową na lince",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Triceps – głowa długa",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-6",
+  "data": {
+   "id": "push-6",
+   "dayId": "push",
+   "order": 50,
+   "name": "Prostowanie na wyciągu / JM press",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Triceps – głowa boczna i przyśrodkowa",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-7",
+  "data": {
+   "id": "push-7",
+   "dayId": "push",
+   "order": 60,
+   "name": "Uginanie nadgarstków",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Przedramię – zginacze",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/push-8",
+  "data": {
+   "id": "push-8",
+   "dayId": "push",
+   "order": 70,
+   "name": "Odwrotne uginanie nadgarstków",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Przedramię – prostowniki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-1",
+  "data": {
+   "id": "pull-1",
+   "dayId": "pull",
+   "order": 0,
+   "name": "Wiosłowanie szerokim chwytem na T-barze",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Środek pleców: czworoboczny, równoległoboczne",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-2",
+  "data": {
+   "id": "pull-2",
+   "dayId": "pull",
+   "order": 10,
+   "name": "Szrugsy (wyciąg albo hantle)",
+   "sets": "2",
+   "reps": "8–12",
+   "rest": 90,
+   "muscle": "Górny czworoboczny (kaptury)",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-3",
+  "data": {
+   "id": "pull-3",
+   "dayId": "pull",
+   "order": 20,
+   "name": "Lat pulldown szerokim chwytem",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Najszerszy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-4",
+  "data": {
+   "id": "pull-4",
+   "dayId": "pull",
+   "order": 30,
+   "name": "Pulldown jednorącz siedząc",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Najszerszy – dolna część",
+   "note": "Jedną ręką: serie na każdą rękę. Łokieć w dół do biodra, pełne rozciągnięcie na górze.",
+   "target": "back-lat"
+  }
+ },
+ {
+  "path": "exercises/pull-5",
+  "data": {
+   "id": "pull-5",
+   "dayId": "pull",
+   "order": 40,
+   "name": "Odwrotne rozpiętki na linkach",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Tylny akton barku",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-6",
+  "data": {
+   "id": "pull-6",
+   "dayId": "pull",
+   "order": 50,
+   "name": "Bayesian curl",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Biceps – głowa długa (rozciągnięcie)",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-7",
+  "data": {
+   "id": "pull-7",
+   "dayId": "pull",
+   "order": 60,
+   "name": "Uginanie na modlitewniku",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Biceps – głowa krótka",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-8",
+  "data": {
+   "id": "pull-8",
+   "dayId": "pull",
+   "order": 70,
+   "name": "Supinacja z hantlem / na wyciągu",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Biceps (supinacja), m. odwracacz",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/pull-9",
+  "data": {
+   "id": "pull-9",
+   "dayId": "pull",
+   "order": 80,
+   "name": "Uginanie młotkowe / odwrotne (górna połowa)",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Ramienno-promieniowy, przedramię",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-1",
+  "data": {
+   "id": "legs-1",
+   "dayId": "legs",
+   "order": 0,
+   "name": "Prostowanie nóg",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Czworogłowy, zwłaszcza prosty uda",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-2",
+  "data": {
+   "id": "legs-2",
+   "dayId": "legs",
+   "order": 10,
+   "name": "Pendulum squat (albo suwnica)",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Czworogłowy, pośladki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-3",
+  "data": {
+   "id": "legs-3",
+   "dayId": "legs",
+   "order": 20,
+   "name": "Uginanie nóg siedząc",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Dwugłowy uda (w rozciągnięciu)",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-4",
+  "data": {
+   "id": "legs-4",
+   "dayId": "legs",
+   "order": 30,
+   "name": "Ławka rzymska (hiperekstensja)",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 120,
+   "muscle": "Dwugłowy uda, pośladki, dolne plecy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-5",
+  "data": {
+   "id": "legs-5",
+   "dayId": "legs",
+   "order": 40,
+   "name": "Przywodzenie na maszynie",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Przywodziciele",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-6",
+  "data": {
+   "id": "legs-6",
+   "dayId": "legs",
+   "order": 50,
+   "name": "Odwodzenie na maszynie",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Pośladek średni",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-7",
+  "data": {
+   "id": "legs-7",
+   "dayId": "legs",
+   "order": 60,
+   "name": "Wspięcia na palce jednonóż",
+   "sets": "3",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Łydki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/legs-8",
+  "data": {
+   "id": "legs-8",
+   "dayId": "legs",
+   "order": 70,
+   "name": "Spięcia brzucha na wyciągu",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Brzuch",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-1",
+  "data": {
+   "id": "upper-1",
+   "dayId": "upper",
+   "order": 0,
+   "name": "Wyciskanie płaskie hantlami",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Środek klatki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-2",
+  "data": {
+   "id": "upper-2",
+   "dayId": "upper",
+   "order": 10,
+   "name": "Rozpiętki na linkach z dołu do góry",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Górna klatka",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-3",
+  "data": {
+   "id": "upper-3",
+   "dayId": "upper",
+   "order": 20,
+   "name": "Wiosłowanie szerokim chwytem",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Środek pleców",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-4",
+  "data": {
+   "id": "upper-4",
+   "dayId": "upper",
+   "order": 30,
+   "name": "Lat pulldown",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Najszerszy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-5",
+  "data": {
+   "id": "upper-5",
+   "dayId": "upper",
+   "order": 40,
+   "name": "Pulldown jednorącz siedząc",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Najszerszy – dolna część",
+   "note": "Jedną ręką: serie na każdą rękę. Łokieć w dół do biodra, pełne rozciągnięcie na górze.",
+   "target": "back-lat"
+  }
+ },
+ {
+  "path": "exercises/upper-6",
+  "data": {
+   "id": "upper-6",
+   "dayId": "upper",
+   "order": 50,
+   "name": "Wznosy bokiem z hantlami",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Boczny akton barku",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-7",
+  "data": {
+   "id": "upper-7",
+   "dayId": "upper",
+   "order": 60,
+   "name": "Odwrotne rozpiętki na linkach",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Tylny akton barku",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-8",
+  "data": {
+   "id": "upper-8",
+   "dayId": "upper",
+   "order": 70,
+   "name": "Szrugsy (wyciąg albo hantle)",
+   "sets": "2",
+   "reps": "8–12",
+   "rest": 90,
+   "muscle": "Górny czworoboczny (kaptury)",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-9",
+  "data": {
+   "id": "upper-9",
+   "dayId": "upper",
+   "order": 80,
+   "name": "Bayesian curl",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Biceps – głowa długa (rozciągnięcie)",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-10",
+  "data": {
+   "id": "upper-10",
+   "dayId": "upper",
+   "order": 90,
+   "name": "Uginanie na modlitewniku",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Biceps – głowa krótka",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-11",
+  "data": {
+   "id": "upper-11",
+   "dayId": "upper",
+   "order": 100,
+   "name": "Uginanie młotkowe",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Ramienny, przedramię",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-12",
+  "data": {
+   "id": "upper-12",
+   "dayId": "upper",
+   "order": 110,
+   "name": "Supinacja z hantlem / na wyciągu",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Biceps (supinacja), m. odwracacz",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-13",
+  "data": {
+   "id": "upper-13",
+   "dayId": "upper",
+   "order": 120,
+   "name": "Prostowanie na wyciągu",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Triceps",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/upper-14",
+  "data": {
+   "id": "upper-14",
+   "dayId": "upper",
+   "order": 130,
+   "name": "Prostowanie nad głową",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Triceps – głowa długa",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-1",
+  "data": {
+   "id": "lower-1",
+   "dayId": "lower",
+   "order": 0,
+   "name": "Prostowanie nóg",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Czworogłowy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-2",
+  "data": {
+   "id": "lower-2",
+   "dayId": "lower",
+   "order": 10,
+   "name": "Hack squat",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Czworogłowy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-3",
+  "data": {
+   "id": "lower-3",
+   "dayId": "lower",
+   "order": 20,
+   "name": "Uginanie nóg leżąc",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Dwugłowy uda",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-4",
+  "data": {
+   "id": "lower-4",
+   "dayId": "lower",
+   "order": 30,
+   "name": "Ławka rzymska",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 120,
+   "muscle": "Dolne plecy",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-5",
+  "data": {
+   "id": "lower-5",
+   "dayId": "lower",
+   "order": 40,
+   "name": "Przywodzenie na maszynie",
+   "sets": "1",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Przywodziciele",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-6",
+  "data": {
+   "id": "lower-6",
+   "dayId": "lower",
+   "order": 50,
+   "name": "Odwodzenie / hip thrust",
+   "sets": "1–2",
+   "reps": "6–8",
+   "rest": 150,
+   "muscle": "Pośladki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-7",
+  "data": {
+   "id": "lower-7",
+   "dayId": "lower",
+   "order": 60,
+   "name": "Wspięcia na palce siedząc",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Łydki",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-8",
+  "data": {
+   "id": "lower-8",
+   "dayId": "lower",
+   "order": 70,
+   "name": "Spięcia brzucha",
+   "sets": "2",
+   "reps": "6–8",
+   "rest": 90,
+   "muscle": "Brzuch",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-9",
+  "data": {
+   "id": "lower-9",
+   "dayId": "lower",
+   "order": 80,
+   "name": "Uginanie nadgarstków",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Przedramię – zginacze",
+   "note": ""
+  }
+ },
+ {
+  "path": "exercises/lower-10",
+  "data": {
+   "id": "lower-10",
+   "dayId": "lower",
+   "order": 90,
+   "name": "Odwrotne uginanie nadgarstków",
+   "sets": "1",
+   "reps": "12–15",
+   "rest": 90,
+   "muscle": "Przedramię – prostowniki",
+   "note": ""
+  }
+ },
+ {
+  "path": "rules/r1",
+  "data": {
+   "id": "r1",
+   "title": "Powtórzenia",
+   "text": "6–8 (Kelso shrugs 8–12), blisko upadku: 0–2 powtórzenia w zapasie",
+   "order": 0
+  }
+ },
+ {
+  "path": "rules/r2",
+  "data": {
+   "id": "r2",
+   "title": "Po przerwie",
+   "text": "Pierwsze 1–2 tygodnie: 2–3 powtórzenia w zapasie",
+   "order": 10
+  }
+ },
+ {
+  "path": "rules/r3",
+  "data": {
+   "id": "r3",
+   "title": "Rozgrzewka",
+   "text": "1–2 serie rozgrzewkowe przed pierwszym ćwiczeniem",
+   "order": 20
+  }
+ },
+ {
+  "path": "rules/r4",
+  "data": {
+   "id": "r4",
+   "title": "Przerwy",
+   "text": "2–3 min przy wielostawowych, 1–1,5 min przy izolacjach",
+   "order": 30
+  }
+ },
+ {
+  "path": "rules/r5",
+  "data": {
+   "id": "r5",
+   "title": "Progresja",
+   "text": "Gdy zrobisz 8 powtórzeń w obu seriach – dokładasz ciężar",
+   "order": 40
+  }
+ },
+ {
+  "path": "rules/r6",
+  "data": {
+   "id": "r6",
+   "title": "Serie „1–2”",
+   "text": "Rób 2, jeśli chcesz więcej objętości",
+   "order": 50
+  }
+ },
+ {
+  "path": "rules/r7",
+  "data": {
+   "id": "r7",
+   "title": "Upper",
+   "text": "Zaczynaj od partii, na której chcesz się skupić",
+   "order": 60
+  }
+ },
+ {
+  "path": "meta/settings",
+  "data": {
+   "id": "settings",
+   "weekStart": 6,
+   "blockStart": "2026-12-19",
+   "blockWeeks": 6,
+   "earlyWeeks": 2,
+   "rirEarly": "2–3",
+   "rir": "0–2",
+   "intro": "Serie 6–8 powt. blisko upadku (0–2 w zapasie). Pierwsze 1–2 tyg. po przerwie: 2–3 w zapasie. Wpisuj ciężar × powtórzenia, np. 60×8, 60×7."
+  }
+ }
+]
