@@ -2,8 +2,9 @@
 
 Aplikacja na telefon do planu treningowego Push / Pull / Legs / Upper / Lower.
 
-Pięć zakładek na dole ekranu:
+Sześć zakładek na dole ekranu:
 
+- **Start**: strona główna. Dzisiejszy trening z przyciskiem „Zacznij trening”, sylwetka z mięśniami na dziś, tydzień, partie z ostatnich 7 dni i waga.
 - **Trening**: serie (ciężar × powtórzenia), odhaczanie, minutnik przerwy i podpowiedź „Dołóż ciężar”. Możesz wybrać inny trening niż w planie, zamienić ćwiczenie albo dodać takie spoza planu. Gotowe ćwiczenia się zwijają.
 - **Kalendarz**: miesiąc z tym, co faktycznie zrobiłeś. Stuknij dzień i zaznacz trening, także wstecz.
 - **Postęp**: podsumowanie tygodnia, waga ciała z wykresem i wyniki każdego ćwiczenia tydzień po tygodniu.
